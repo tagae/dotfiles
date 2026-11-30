@@ -6,7 +6,7 @@ Yet another [GitHub dotfiles repository].
 Dotfiles are managed in a git repository and symlinked from there to your home
 directory.
 
-The `master` branch contains the pristine (empty) configuration, and other
+The `main` branch contains the pristine (empty) configuration, and other
 branches contain the different configurations adapted to personal preferences,
 platforms and hosts. These configurations might be merged as needed using
 regular git workflows.
