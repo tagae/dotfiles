@@ -79,4 +79,4 @@ This action is the reverse of `import`, except for the git history, which only
 grows.
 
 
-[GitHub dotfiles repository]: http://dotfiles.github.com/
+[GitHub dotfiles repository]: https://dotfiles.github.io/
