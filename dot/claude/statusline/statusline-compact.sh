@@ -25,7 +25,7 @@
 #     something in it changes.
 #   - A quota figure is what this session saw at its last response; other sessions spend the
 #     same quota unseen. Every response bills something, so a cost or quota that moved means
-#     one landed; the quota alone would not do, as it can sit at one percent through many.
+#     one landed; the quota alone would not do, as it can sit at one per cent through many.
 #   - The countdowns (ttl, quota resets) only tick if the status line has a refreshInterval.
 #   - Colours are for dark terminals. One fade (fade_colour) colours the ttl countdown, the input
 #     tokens and the 5h and 7d percentages: plain at first, then brighter, then yellow, orange
@@ -83,7 +83,7 @@ lighten() {
   esac
 }
 
-# miss_colour SHARE -> the colour from miss_colours for SHARE percent of the context window
+# miss_colour SHARE -> the colour from miss_colours for SHARE per cent of the context window
 # re-cached. Linear, from the first colour at no miss to the last, red, at miss_red_at and above;
 # never plain.
 miss_colour() {
@@ -95,7 +95,7 @@ miss_colour() {
   printf '%s' "$1"
 }
 
-# fade_colour DONE -> the colour from fade_colours for DONE percent of a range run out (a lifetime,
+# fade_colour DONE -> the colour from fade_colours for DONE per cent of a range run out (a lifetime,
 # a window). The step grows with the cube of DONE and reaches the last one, red, at fade_red_at, so
 # the figure stays plain and grey for a good while, and the yellow, orange and red steps come faster
 # and faster towards the end. Nothing while the first step is not reached.
@@ -213,7 +213,7 @@ readonly colour_white=255
 
 # The miss's own gradient, linear in the share of the context window re-cached (not of the input
 # so far: a miss of 10K in a 1M window is mild, one of 700K is not): the 256-colour numbers from
-# yellow through orange to red, reaching red at miss_red_at percent.
+# yellow through orange to red, reaching red at miss_red_at per cent.
 readonly miss_colours="220 214 208 202 196"
 readonly miss_steps=5
 readonly miss_red_at=70
@@ -301,7 +301,7 @@ if [ -n "$cost" ]; then
   turn_miss=$((miss_now - s_miss))
 fi
 # Every response bills something, so a cost or quota that moved means one landed. The
-# quota alone would not do: it can sit at the same percent through many responses.
+# quota alone would not do: it can sit at the same per cent through many responses.
 if [ -n "$five_used$week_used" ]; then
   rl_key="$cost $five_used ${five_reset:-0} $week_used ${week_reset:-0}"
   if [ "$s_rl" != "$rl_key" ]; then s_rl=$rl_key; s_rl_at=$now; dirty=1

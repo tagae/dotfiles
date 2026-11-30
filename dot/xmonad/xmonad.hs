@@ -45,7 +45,7 @@ myModMask = mod4Mask
 --
 myWorkspaces = ["main", "mail", "web", "files", "code", "docs", "system" ] ++ map show [8..10]
 
--- Border colors for unfocused and focused windows, respectively.
+-- Border colours for unfocused and focused windows, respectively.
 --
 myNormalBorderColor = "#808080"
 myFocusedBorderColor = "#00B060"
@@ -196,7 +196,7 @@ myLayout = tiled ||| Mirror tiled ||| Full
      -- Default proportion of screen occupied by master pane
      ratio   = 1/3
 
-     -- Percent of screen to increment by when resizing panes
+     -- Per cent of screen to increment by when resizing panes
      delta   = 3/100
 
 ------------------------------------------------------------------------
@@ -244,7 +244,7 @@ myLogHook = return ()
 -- Startup hook
 
 -- Perform an arbitrary action each time xmonad starts or is restarted
--- with mod-q.  Used by, e.g., XMonad.Layout.PerWorkspace to initialize
+-- with mod-q.  Used by, e.g., XMonad.Layout.PerWorkspace to initialise
 -- per-workspace layout choices.
 --
 -- By default, do nothing.

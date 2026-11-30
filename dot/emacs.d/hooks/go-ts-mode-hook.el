@@ -11,11 +11,11 @@
 ;; Go code is edited through Eglot (gopls).
 (eglot-ensure)
 
-;; Organize imports and format through gopls on save.
+;; Organise imports and format through gopls on save.
 (add-hook 'before-save-hook
           (lambda ()
             (when (eglot-managed-p)
-              ;; Signals an error when there are no imports to organize.
+              ;; Signals an error when there are no imports to organise.
               (ignore-errors
                 (eglot-code-action-organize-imports (point-min) (point-max)))
               (eglot-format-buffer)))

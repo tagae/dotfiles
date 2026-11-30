@@ -70,9 +70,9 @@ export LESSHISTFILE="-"
 ## grc
 testcmd brew && load "`brew --prefix grc`/etc/grc.bashrc"
 
-## git
+## Git
 
-# If available, use git's contrib/completion/git-prompt.sh
+# If available, use Git's contrib/completion/git-prompt.sh
 # It must be enabled explicitly for bash or zsh; check the source for info.
 # TODO: check the source code and improve my own prompt
 # load ~/.sh.d/lib/git-prompt.sh
@@ -106,7 +106,7 @@ setpath PRIVATE_ASDF_INSTALL_DIR ~/.asdf-install-dir/
 # (allow mc to chdir to its latest working dir at exit)
 load /usr/share/mc/mc.gentoo
 
-## OpemMCL
+## OpenMCL
 setpath CCL_DEFAULT_DIRECTORY $HOME/Applications/opt/ccl-svn
 
 ## jsdoc

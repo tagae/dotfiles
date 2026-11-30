@@ -46,7 +46,7 @@ alias la='ls -laO'
 alias Emacs='open -a Emacs'
 alias o='open'
 
-### Colors
+### Colours
 
 export CLICOLOR="true"
 export LSCOLORS="bxfxcxdxcxegedabagacad"
@@ -55,7 +55,7 @@ export LSCOLORS="bxfxcxdxcxegedabagacad"
 
 prefcmd BROWSER open
 
-# Set MacOS PATH setting from current environment.
+# Set macOS PATH setting from current environment.
 # if [ -x /usr/libexec/path_helper ]; then
 #     eval `/usr/libexec/path_helper -s`
 #     defaults write $HOME/.MacOSX/environment PATH "$PATH"

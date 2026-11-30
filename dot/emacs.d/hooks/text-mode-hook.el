@@ -8,7 +8,7 @@
   (move-text-default-bindings))
 
 (defun shift-region (distance)
-  "Shift the selected region right if DISTANCE is postive, left if negative"
+  "Shift the selected region right if DISTANCE is positive, left if negative"
   (let ((mark (mark)))
     (save-excursion
       (indent-rigidly (region-beginning) (region-end) distance)

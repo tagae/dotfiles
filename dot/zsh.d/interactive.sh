@@ -52,7 +52,7 @@ add-zsh-hook precmd vcs_info
 #promptinit
 setopt PROMPT_SUBST
 
-# See SOLARIZED_THEME to either 'light' or 'dark' (default).
+# Set SOLARIZED_THEME to either 'light' or 'dark' (default).
 
 declare -A solarizedBG
 solarizedBG=(light white dark black) # key-values (e.g. light->white)

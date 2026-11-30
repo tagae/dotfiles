@@ -1,7 +1,7 @@
 # Reset root window to default state.
 xsetroot
 
-# Set background color.
+# Set background colour.
 # xsetroot -solid "#000000"
 
 # Pointer that does not obstruct what you click.

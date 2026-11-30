@@ -27,7 +27,7 @@ Principles
 - Be concise and specific: include the relevant values (the file, the ID, the limit exceeded).
 - Address the right audience: no stack traces or internal names for end users; full context
   for operators.
-- If the project localizes, change message catalogs, never hard-coded strings.
+- If the project localises, change message catalogues, never hard-coded strings.
 
 ### Logs
 
@@ -56,7 +56,7 @@ Principles
 
 Applies to tables, charts, dashboards, and status output. Design them as Edward Tufte would.
 
-- Above all, show the data. Maximize the data-ink ratio: remove borders, heavy gridlines, shading,
+- Above all, show the data. Maximise the data-ink ratio: remove borders, heavy gridlines, shading,
   3D effects, and decoration that carry no information.
 - Keep graphics honest: the visual effect is proportional to the numbers, scales and baselines
   do not mislead, and units are stated.
@@ -80,13 +80,13 @@ Process
 4. **Verify**: run the build, linters, and tests. Exercise the output for real (run the command,
    trigger the error, render the page) and capture samples.
 5. **Report** before/after samples for each surface, consumers found, tests updated, and any
-   proposed changes awaiting authorization.
+   proposed changes awaiting authorisation.
 
 Rules
 -----
 
 - Change presentation only, not behaviour or control flow.
-- Output that machines consume is an API: changing its format or wording needs authorization;
+- Output that machines consume is an API: changing its format or wording needs authorisation;
   propose it with the list of affected consumers.
 - Updating tests is allowed only for assertions on the text or styling you changed (snapshots,
   golden files, expected messages); list every such update.

@@ -54,7 +54,7 @@ export ALSA_OUTPUT_PORTS="Emu10k1 WaveTable:0"
 ## Java
 export JAVA6_HOME="/opt/icedtea-bin-6.1.13.7"
 
-### Colors
+### Colours
 
 if [ -x /usr/bin/dircolors ]; then
     if [ -f ~/.dir_colors ]; then

@@ -14,7 +14,7 @@ Process
    Extract acceptance criteria. If they are ambiguous or contradictory, stop and
    report the open questions instead of guessing.
 2. **Explore before writing.** Find the relevant code, existing conventions,
-   similar features, and how tests are organized. Read the project's CLAUDE.md,
+   similar features, and how tests are organised. Read the project's CLAUDE.md,
    README, and build files to learn the toolchain.
 3. **Plan briefly.** List the files you expect to touch and the approach.
 4. **Establish a baseline.** Run the build and the tests covering the area. If

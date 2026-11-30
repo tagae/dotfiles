@@ -56,7 +56,7 @@
 (global-set-key (kbd "M-Z") 'zap-up-to-char)
 
 (autoload 'zap-up-to-char "misc" ; not provided by default
-  "Kill up to, but not including ARGth occurrence of CHAR." t)
+  "Kill up to, but not including, ARGth occurrence of CHAR." t)
 
 ;; Move through buffers with arrow keys.
 ;(global-set-key (kbd "S-M-<left>") '(lambda () (interactive) (other-window -1)))

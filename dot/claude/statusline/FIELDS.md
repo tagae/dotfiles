@@ -95,10 +95,10 @@ MAINTENANCE RULE: when the script here starts or stops showing a field, update t
 | `cwd`, `workspace.current_dir` | Current working directory; both hold the same value.                                                             | `cwd`            |
 | `workspace.project_dir`        | Directory where Claude Code was launched; differs from the current directory if it changes during the session.   | `project`        |
 | `workspace.added_dirs`         | Extra directories from `/add-dir` or `--add-dir`; empty array if none.                                           | `+dirs`          |
-| `workspace.repo.host`          | Host of the `origin` remote, such as `github.com`. Absent outside a git repo or without `origin`.                | `host`           |
+| `workspace.repo.host`          | Host of the `origin` remote, such as `github.com`. Absent outside a Git repo or without `origin`.                | `host`           |
 | `workspace.repo.owner`         | Owner of the repo; for GitLab subgroups, the full namespace path.                                                | `owner`          |
 | `workspace.repo.name`          | Repository name.                                                                                                 | `repo`           |
-| `workspace.git_worktree`       | Name of the linked git worktree when inside one. Absent in the main working tree.                                | `worktree`       |
+| `workspace.git_worktree`       | Name of the linked Git worktree when inside one. Absent in the main working tree.                                | `worktree`       |
 | `worktree.name`                | Name of the active worktree session. Present only in a worktree session.                                         | `wt`             |
 | `worktree.path`                | Absolute path of the worktree directory.                                                                         | `wt-path`        |
 | `worktree.branch`              | Branch of the worktree. Absent for hook-based worktrees.                                                         | `wt-branch`      |

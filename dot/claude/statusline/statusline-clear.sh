@@ -18,7 +18,7 @@
 #     something in it changes.
 #   - A quota figure is what this session saw at its last response; other sessions spend the
 #     same quota unseen. Every response bills something, so a cost or quota that moved means
-#     one landed; the quota alone would not do, as it can sit at one percent through many.
+#     one landed; the quota alone would not do, as it can sit at one per cent through many.
 #   - The countdowns (ttl, quota resets) only tick if the status line has a refreshInterval.
 #   - Colours are for dark terminals. Red is kept for the hard limits, so the ttl countdown
 #     stops at orange.
@@ -271,7 +271,7 @@ if [ -n "$cost" ]; then
   turn_miss=$((miss_now - s_miss))
 fi
 # Every response bills something, so a cost or quota that moved means one landed. The
-# quota alone would not do: it can sit at the same percent through many responses.
+# quota alone would not do: it can sit at the same per cent through many responses.
 if [ -n "$five_used$week_used" ]; then
   rl_key="$cost $five_used ${five_reset:-0} $week_used ${week_reset:-0}"
   if [ "$s_rl" != "$rl_key" ]; then s_rl=$rl_key; s_rl_at=$now; dirty=1

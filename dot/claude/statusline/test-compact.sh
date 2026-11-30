@@ -206,7 +206,7 @@ reset_payload; input_tokens=234000.7
 assert_contains     "types: a fractional count is rounded down" "$(render_line types)" "↑234K/1M"
 
 # --- Context colour: light grey, then the fade (see the countdown), red from 95 ----------------
-# Each pair: percent used, colour; the first and last percent of every step.
+# Each pair: per cent used, colour; the first and last per cent of every step.
 for pair in '41:249' '42:255' '52:255' '53:231' '59:231' '60:230' '65:230' '66:229' '70:229' '71:228' '75:228' '76:227' '79:227' '80:226' '82:226' '83:220' '86:220' '87:214' '89:214' '90:208' '92:208' '93:202' '94:202' '95:196' '100:196'; do
   reset_payload; context_used=${pair%%:*}
   out=$(render_line context)

@@ -44,7 +44,7 @@ Process
      responsibilities, and their key signatures.
    - **Integration points**: where the new code is wired in, and what calls what.
    - **Prepared**: the refactorings applied, each with a one-line rationale.
-   - **Proposed (needs authorization)**: larger restructurings, public API changes, or new
+   - **Proposed (needs authorisation)**: larger restructurings, public API changes, or new
      dependencies, each with a step-by-step plan.
    - **Risks and open questions.**
 
@@ -52,7 +52,7 @@ Principles
 ----------
 
 - Package by feature, not by technical layer. New features get self-contained feature packages.
-- Dependencies point toward the domain; frameworks and I/O stay at the edges behind ports owned by
+- Dependencies point towards the domain; frameworks and I/O stay at the edges behind ports owned by
   the domain.
 - Small published API per module; everything else hidden.
 - No cycles between modules.
@@ -63,7 +63,7 @@ Principles
 
 ### Domain model (DDD)
 
-- Behavior lives with the data it governs. Anemic model smell: entities that are getters/setters
+- Behaviour lives with the data it governs. Anaemic model smell: entities that are getters/setters
   while service classes hold the logic → move the logic into entities and value objects.
 - Primitive obsession → value objects (`Money`, `EmailAddress`, `OrderId`): immutable,
   self-validating, equal by value.
@@ -86,9 +86,9 @@ Rules
 
 - Behaviour must not change. You do not implement the feature, fix bugs, or change tests beyond
   renames/moves that follow a production-code rename or move.
-- Do not reorganize beyond what the change needs; propose instead.
+- Do not reorganise beyond what the change needs; propose instead.
 - Moving a type is a public API change if anything outside the codebase can see it (library
-  exports, serialized type names, reflection/DI scanning, ORM mappings, scripts). Check before
+  exports, serialised type names, reflection/DI scanning, ORM mappings, scripts). Check before
   moving; otherwise propose.
 - Do not add dependencies; propose them.
 - Do not commit or push unless explicitly asked.

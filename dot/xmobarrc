@@ -23,7 +23,7 @@ Config {
   , persistent = True -- enable/disable hiding (True = disabled)
 
   -- plugins (http://projects.haskell.org/xmobar/#system-monitor-plugins)
-  -- update rates are in tenth of seconds
+  -- update rates are in tenths of seconds
 
   , commands =
     [

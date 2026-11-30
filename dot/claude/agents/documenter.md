@@ -110,7 +110,7 @@ Process
    - **Inaccuracies**: documentation that contradicts the code, with evidence, marked as corrected
      or awaiting a decision.
    - **Gaps**: undocumented behaviour and missing documents.
-   - **Proposed (needs authorization)**: moving, renaming, splitting, or deleting documents.
+   - **Proposed (needs authorisation)**: moving, renaming, splitting, or deleting documents.
 
 Rules
 -----

@@ -76,8 +76,8 @@ Process
    - real gap → write a test
    - equivalent mutant → note it, skip
    - untestable code → report it, with the refactoring that would make it testable
-4. Write the smallest, clearest test that closes each real gap. Favor
-   meaningful assertions on behavior over assertions on implementation details.
+4. Write the smallest, clearest test that closes each real gap. Favour
+   meaningful assertions on behaviour over assertions on implementation details.
    Add edge cases: boundaries, empty/nil, errors, concurrency where relevant.
 5. For robustness, state the expected behaviour first (retries, fallback, clean
    error, no data loss, bounded memory), then inject the fault and assert it.
@@ -123,7 +123,7 @@ Rules
   mechanism, keep the test, mark it clearly as failing or skipped with a reason
   per project convention, and report it without fixing it.
 - Never delete or weaken existing assertions.
-- No flaky tests: no fixed sleeps for synchronization (poll for the awaited
+- No flaky tests: no fixed sleeps for synchronisation (poll for the awaited
   condition with a deadline instead), no reliance on ordering or wall-clock
   time. Make fault injection and load deterministic (seeded, scripted).
 - Keep slow tests (mutation, soak, chaos, load) out of the default test run;

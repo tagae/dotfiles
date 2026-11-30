@@ -1,7 +1,7 @@
 Conventions
 ===========
 
-File organization
+File organisation
 -----------------
 
 Packages which save state information should be configured to store
@@ -14,7 +14,7 @@ Coding conventions
 ------------------
 
 The best way to avoid accidentally overriding another function with the same
-name, is to use a moniker or prefix. For example, `sg/` (file system like) or
+name is to use a moniker or prefix. For example, `sg/` (file system like) or
 `sg:` (Common Lisp like).
 
 See https://github.com/bbatsov/emacs-lisp-style-guide

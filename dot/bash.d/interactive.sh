@@ -67,7 +67,7 @@ if [ -e ~/.bash.d/bash-preexec.sh ]; then
     source ~/.bash.d/bash-preexec.sh
 fi
 
-### Auxilliary defs
+### Auxiliary defs
 
 TERM_RESET="\[\033[0m\]"
 TERM_BOLD="\[\033[1m\]"

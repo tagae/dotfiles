@@ -65,7 +65,7 @@
 
 ;; ===[ A P P E A R A N C E ]===
 
-;; Supress known information.
+;; Suppress known information.
 (setq inhibit-startup-screen t)
 
 ;; No visual distractions.
@@ -178,7 +178,7 @@
 ;; Line length.
 (set-default 'fill-column 99) ; columns are 0-based
 
-;; Save other program's selection before killing text.
+;; Save other programs' selections before killing text.
 (setq save-interprogram-paste-before-kill t)
 
 ;; Enable change region case commands.
@@ -281,7 +281,7 @@
 
 (make-directory emacs-backup-dir t)
 
-;; Make backups files.
+;; Make backup files.
 ;; (http://www.emacswiki.org/emacs/ForceBackups)
 (setq backup-directory-alist `((".*" . ,emacs-backup-dir))
       vc-make-backup-files t ; even when file is under version control

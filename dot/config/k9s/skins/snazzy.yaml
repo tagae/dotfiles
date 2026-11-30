@@ -73,7 +73,7 @@ k9s:
     menu:
       fgColor: *foreground
       keyColor: *pink
-      # Used for favorite namespaces
+      # Used for favourite namespaces
       numKeyColor: *pink
     # CrumbView attributes for history navigation.
     crumbs:
