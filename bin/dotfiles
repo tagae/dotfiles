@@ -14,8 +14,8 @@ dotfiles() {
 Usage: $(basename "$0") <ACTION> [ARGS...]
 
 The available actions are
-- import: bring an exiting dotfile into version control, and use the managed dotfile
-- use: symlink a managed dotfile to your home directory, so that it take effect
+- import: bring an existing dotfile into version control, and use the managed dotfile
+- use: symlink a managed dotfile to your home directory, so that it takes effect
 - eject: move a dotfile out of version control, and back to your home directory
 EOM
         exit 1
@@ -57,7 +57,7 @@ use_dotfiles() {
     done
     if (( $# == 0 )); then
         cat >&2 <<EOM
-Usage: $(basename "$0") use [-f|--force] ~/$(from-home "$DOTFILES")/FILE...
+Usage: $(basename "$0") use [-f|--force] $(from_home "$DOTFILES")/FILE...
 
 With -f, a symlink that already exists at the destination but points elsewhere
 is replaced. A destination that is not a symlink is never overwritten.

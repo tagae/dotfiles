@@ -91,7 +91,7 @@ Given() {
         Given that file "$target" exists
         mkdir -p "$(dirname "$symlink")"
         ln -fs "$target" "$symlink"
-    elif [[ "$*" =~ ^'variable '(.+)' containing the path of the dotfiles git repository'$ ]]; then
+    elif [[ "$*" =~ ^'variable '(.+)' containing the path of the dotfiles Git repository'$ ]]; then
         local -r varname="${BASH_REMATCH[1]}"
         eval "$varname=\"$(git -C "$HOME" rev-parse --show-toplevel)\""
     elif (( $# > 0 )) && [ "$1" = 'that' ]; then

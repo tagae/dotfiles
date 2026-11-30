@@ -3,13 +3,13 @@ dotfiles
 
 Yet another [GitHub dotfiles repository].
 
-Dotfiles are managed in a git repository and symlinked from there to your home
+Dotfiles are managed in a Git repository and symlinked from there to your home
 directory.
 
 The `main` branch contains the pristine (empty) configuration, and other
 branches contain the different configurations adapted to personal preferences,
 platforms and hosts. These configurations might be merged as needed using
-regular git workflows.
+regular Git workflows.
 
 [![test](https://github.com/tagae/dotfiles/actions/workflows/test.yaml/badge.svg?branch=tagae)](https://github.com/tagae/dotfiles/actions/workflows/test.yaml?query=branch%3Atagae)
 
@@ -44,7 +44,7 @@ To import an existing `~/.file` into the dotfiles repository, do
 
     dotfiles import ~/.file
 
-This will move the file into the git-managed repository, and replace it by a
+This will move the file into the Git-managed repository, and replace it by a
 symlink to the moved file.
 
 
@@ -75,7 +75,7 @@ home directory, do
 
 This will replace the symbolic link `~/.file` by the actual file itself.
 
-This action is the reverse of `import`, except for the git history, which only
+This action is the reverse of `import`, except for the Git history, which only
 grows.
 
 

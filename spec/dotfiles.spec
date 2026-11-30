@@ -10,13 +10,13 @@ source "$(dirname "$0")"/spec.sh
 Feature - installation
 ######################
 
-Given variable REPO containing the path of the dotfiles git repository
+Given variable REPO containing the path of the dotfiles Git repository
 
     git clone --quiet "$REPO" ~/.dotfiles
 
 Thus the dotfiles repository can be cloned
 
-# The following is neeed for git to succeed in committing changes to the
+# The following is needed for Git to succeed in committing changes to the
 # dotfiles repository.
 #
 # TODO: the dotfiles system should streamline the case of not having a proper ~/.gitconfig.
@@ -119,7 +119,7 @@ Given a file ~/.a-managed-dotfile
 
     ! dotfiles import ~/.a-managed-dotfile
 
-Thus importing an homonym of a managed dotfile fails
+Thus importing a homonym of a managed dotfile fails
 
 ###
 
@@ -127,7 +127,7 @@ Given a file ~/../.out-of-home
 
     ! dotfiles import ~/../.out-of-home
 
-Thus importing a dotfile that resides outisde of the home directory fails
+Thus importing a dotfile that resides outside of the home directory fails
 
 ###
 
