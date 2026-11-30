@@ -11,7 +11,7 @@ branches contain the different configurations adapted to personal preferences,
 platforms and hosts. These configurations might be merged as needed using
 regular git workflows.
 
-![](https://github.com/tagae/dotfiles/workflows/test/badge.svg)
+[![test](https://github.com/tagae/dotfiles/actions/workflows/test.yaml/badge.svg?branch=tagae)](https://github.com/tagae/dotfiles/actions/workflows/test.yaml?query=branch%3Atagae)
 
 
 Installation
