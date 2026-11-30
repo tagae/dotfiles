@@ -21,7 +21,6 @@
 #   cp    cherry-pick     rem   remote
 #   d     diff            rese  reset
 #   f     fetch
-#   g     grep
 
 status is-interactive; or return
 
@@ -81,9 +80,6 @@ abbr -a --command git dst diff --stat
 abbr -a --command git f  fetch
 abbr -a --command git fa fetch --all
 abbr -a --command git ft fetch --tags
-
-# --- Searching ---------------------------------------------------------------
-abbr -a --command git g grep --line-number
 
 # --- Log ---------------------------------------------------------------------
 abbr -a --command git l   log --oneline --graph --decorate
