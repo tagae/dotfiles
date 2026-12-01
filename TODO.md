@@ -133,7 +133,7 @@ Remove dead Emacs configuration
   (`hooks/prog-mode-hook.el`) and `exec-path-from-shell` (`site-lisp/system-type/darwin.el`).
 - [x] Remove the MacPorts load paths from `darwin.el`: `/opt/local/share/emacs/site-lisp` does not
   exist.
-- [ ] Delete `site-lisp/window-system`, the code in `init.el` that loads it, and
+- [x] Delete `site-lisp/window-system`, the code in `init.el` that loads it, and
   `site-lisp/system-type/cygwin.el`.
 - [ ] Remove `blink-cursor-mode`, `tool-bar-mode`, `scroll-bar-mode` and `indicate-empty-lines`
   from `init.el`: they only affect graphical frames.

@@ -342,11 +342,6 @@
        (system-type-config (concat "system-type/" base-name)))
   (load system-type-config 'optional))
 
-;; Load configuration based on current window system.
-(let* ((base-name (symbol-name window-system))
-       (window-system-config (concat "window-system/" base-name)))
-  (load window-system-config 'optional))
-
 
 ;; ===[ T O O L S ]===
 
