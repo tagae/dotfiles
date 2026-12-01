@@ -529,6 +529,9 @@
       :ensure t
       :defer t))
 
+;; Indent Org outlines when opening a file.
+(setq org-startup-indented t)
+
 (use-package tex
     :ensure auctex
     :defer t)

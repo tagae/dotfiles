@@ -45,7 +45,7 @@ Fix Emacs bugs
   signals an error.
 - [x] Remove the `M-t` bindings from `keys.el`: `M-t p` calls `transpose-params`, which does not
   exist. The others repeat `M-t` (words), `C-x C-t` (lines) and `C-M-t` (sexps).
-- [ ] Move `org-startup-indented` from `hooks/org-mode-hook.el` to `init.el`: the hook sets it too
+- [x] Move `org-startup-indented` from `hooks/org-mode-hook.el` to `init.el`: the hook sets it too
   late for the first Org buffer.
 - [ ] Load `git-commit` at startup, and check what that costs: until Magit is loaded, `git commit`
   opens the message in `fundamental-mode`.
