@@ -457,10 +457,10 @@
 
 (require 'sg/treesit)
 
-;; Edit Bash with tree-sitter. For other dialects (e.g. zsh), `bash-ts-mode'
-;; hands the buffer over to `sh-mode'.
+;; Edit Bash and TypeScript with tree-sitter. For other dialects of the shell (e.g. zsh),
+;; `bash-ts-mode' hands the buffer over to `sh-mode'.
 (when (boundp 'treesit-enabled-modes)
-  (setopt treesit-enabled-modes '(bash-ts-mode)))
+  (setopt treesit-enabled-modes '(bash-ts-mode typescript-ts-mode)))
 
 ;; --- Language server
 

@@ -49,7 +49,7 @@ Fix Emacs bugs
   late for the first Org buffer.
 - [x] Load `git-commit` at startup, and check what that costs: until Magit is loaded, `git commit`
   opens the message in `fundamental-mode`.
-- [ ] Edit `.ts` files in `typescript-ts-mode` (29) rather than `fundamental-mode`: add it to
+- [x] Edit `.ts` files in `typescript-ts-mode` (29) rather than `fundamental-mode`: add it to
   `treesit-enabled-modes` (31), and its grammar to `sg:treesit-builtin-grammars`, from which
   `~/.settle` installs it.
 - [ ] Use `setq-local` in `hooks/sh-base-mode-hook.el`, or delete the ebuild settings if no host

@@ -26,7 +26,8 @@ ABI that the tree-sitter library shipped with Emacs may not support.")
   '((markdown-ts-mode markdown markdown-inline)
     (yaml-ts-mode yaml)
     (toml-ts-mode toml)
-    (html-ts-mode html))
+    (html-ts-mode html)
+    (typescript-ts-mode typescript))
   "Grammars to install at the revision pinned by the built-in mode using them.
 Each element has the form (MODE LANGUAGE...).  Modes that this Emacs lacks are
 skipped.")
