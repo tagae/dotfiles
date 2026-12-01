@@ -4,8 +4,10 @@
 ;;
 ;; Grammars are compiled from source, so installing them is done once by the
 ;; provisioning (see `sg:treesit-install-missing-grammars'), not at startup.
+;;
+;; Emacs gained tree-sitter in version 29.  Before that, this library loads and does nothing.
 
-(require 'treesit)
+(require 'treesit nil t)
 
 (defconst sg:treesit-language-sources
   '((bash   "https://github.com/tree-sitter/tree-sitter-bash" "v0.23.3")
@@ -16,8 +18,9 @@ Revisions are pinned because newer grammars are built against a tree-sitter
 ABI that the tree-sitter library shipped with Emacs may not support.")
 
 ;; Keep the sources that already loaded modes have registered.
-(dolist (source sg:treesit-language-sources)
-  (setf (alist-get (car source) treesit-language-source-alist) (cdr source)))
+(when (featurep 'treesit)
+  (dolist (source sg:treesit-language-sources)
+    (setf (alist-get (car source) treesit-language-source-alist) (cdr source))))
 
 (defconst sg:treesit-builtin-grammars
   '((markdown-ts-mode markdown markdown-inline)
@@ -42,12 +45,13 @@ skipped.")
 (defun sg:treesit-install-missing-grammars ()
   "Install the grammars of `sg:treesit-wanted-languages' that are missing.
 Print the installed languages, if any."
-  (let (installed)
-    (dolist (language (sg:treesit-wanted-languages))
-      (unless (treesit-language-available-p language)
-        (treesit-install-language-grammar language)
-        (push language installed)))
-    (when installed
-      (princ (format "installed: %s\n" (nreverse installed))))))
+  (when (featurep 'treesit)
+    (let (installed)
+      (dolist (language (sg:treesit-wanted-languages))
+        (unless (treesit-language-available-p language)
+          (treesit-install-language-grammar language)
+          (push language installed)))
+      (when installed
+        (princ (format "installed: %s\n" (nreverse installed)))))))
 
 (provide 'sg/treesit)

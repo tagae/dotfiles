@@ -36,7 +36,7 @@ Fix Emacs bugs
 - [x] First, add a CI test that loads the configuration in batch Emacs and opens a file of each
   type, so that the following items can be checked. Errors in mode hooks only show as messages
   (`File mode specification error`), so fail on those too.
-- [ ] Load `sg/treesit` in `init.el` only where Emacs has tree-sitter (29): on 28.2 (bookworm),
+- [x] Load `sg/treesit` in `init.el` only where Emacs has tree-sitter (29): on 28.2 (bookworm),
   `init.el` would stop there, and the grammar task of `~/.settle` would fail. Not tried on 28.2.
 - [ ] Save cursor positions again: `(setq-default save-place t)` in `init.el` no longer turns the
   feature on. Set `save-place-file`, then call `(save-place-mode 1)`, and drop
