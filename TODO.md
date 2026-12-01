@@ -135,9 +135,6 @@ Remove dead Emacs configuration
 - [x] Remove the MacPorts load paths from `darwin.el`: `/opt/local/share/emacs/site-lisp` does not
   exist.
 - [x] Delete `site-lisp/system-type/cygwin.el`.
-- [ ] Delete the unused packages `format-all` (with `inheritenv` and `language-id`),
-  `xterm-color`, `catppuccin-theme`, `spinner`, `s`, `f`, `ht` and `lv`.
-- [ ] Delete the `markdown-mode` package where Emacs has `markdown-ts-mode` (31).
 
 Do not run `M-x package-autoremove` as things stand: it would also remove `snazzy-theme` and
 `base16-theme`, as `package-selected-packages` does not list the theme.
@@ -188,7 +185,9 @@ Replace external Emacs packages with built-in features
 - [ ] Once the package items are done, uninstall the leftovers on each host: make
   `package-selected-packages` in `custom.el` list what `init.el` installs (it lacks
   `snazzy-theme`, and has `docker-compose-mode`, which is not installed), then run
-  `M-x package-autoremove`.
+  `M-x package-autoremove`. That removes `format-all` (with `inheritenv` and `language-id`),
+  `xterm-color`, `catppuccin-theme`, `spinner`, `s`, `f`, `ht` and `lv`, which nothing uses, and
+  `markdown-mode` where Emacs has `markdown-ts-mode` (31).
 
 ### Already built in
 
