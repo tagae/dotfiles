@@ -1,8 +1,15 @@
 Git Usage
 ---------
 
-If a remote is based on github.com, the remote name should be `github`, not `origin`.
-If not, propose to rename the remote.
+Adjust remote names according to this table:
+
+| Remote         | Name     |
+|----------------|----------|
+| github.com     | `github` |
+| /mnt/store/... | `store`  |
+| pi5:...        | `pi5`    |
+
+Upon a name mismatch, propose to rename the remote.
 
 I need to touch my YubiKey for commits to be signed, and for pushes to succeed.
 If a commit or push fails, present a dialog asking to retry.
