@@ -61,10 +61,10 @@ Fix Emacs bugs
 Provision hosts through `~/.settle`
 -----------------------------------
 
-- [ ] Install Skim on the Mac, with the `skim` cask in `roles/emacs/tasks/MacOSX.yaml`:
+- [x] Install Skim on the Mac, with the `skim` cask in `roles/emacs/tasks/MacOSX.yaml`:
   `hooks/TeX-mode-hook.el` selects it to view PDFs, and it is missing. Then drop the Preview
   settings there, which Skim overrides, and the `kpdf` one.
-- [ ] Install the `texlive` formula in the same file: it is on this Mac, but a new one would get
+- [x] Install the `texlive` formula in the same file: it is on this Mac, but a new one would get
   AUCTeX without TeX.
 - [ ] Install `aspell` and `aspell-en` in `roles/emacs/tasks/Debian.yaml`: `~/.settle` installs
   Aspell on macOS only, and without it Flyspell fails in text and code files.

@@ -13,14 +13,6 @@
 ;; TeX-mode-hook.el instead of here.
 (when (load "auctex" 'noerror 'nomessage)
 
-  (cond
-      ((eq system-type 'gnu/linux)
-       (add-to-list 'TeX-output-view-style '("^pdf$" "." "kpdf %o")))
-      ((eq system-type 'darwin)
-       (add-to-list 'TeX-view-program-list '("Preview" "open -a Preview.app %o"))
-       (add-to-list 'TeX-view-program-selection '(output-pdf "Preview"))
-       (add-to-list 'TeX-view-program-selection '(output-pdf "Skim"))))
-
   (setq TeX-parse-self t
         TeX-save-query nil ; autosave before compiling
         TeX-PDF-mode t)
@@ -40,10 +32,12 @@
 
   (TeX-source-correlate-mode 1)
 
+  ;; View PDFs in Skim, which `~/.settle' installs, and follow the source in it.
   (when (eq system-type 'darwin)
     (add-to-list 'TeX-view-program-list
                  '("Skim"
-                   "/Applications/Skim.app/Contents/SharedSupport/displayline %n %o %b")))
+                   "/Applications/Skim.app/Contents/SharedSupport/displayline %n %o %b"))
+    (add-to-list 'TeX-view-program-selection '(output-pdf "Skim")))
 
   (add-to-list 'TeX-command-list
                '("TeX" "%`tex --synctex=1%(mode)%' %t"
