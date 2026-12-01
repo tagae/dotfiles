@@ -85,7 +85,7 @@ Provision hosts through `~/.settle`
 Resolve Emacs shortcut conflicts
 --------------------------------
 
-- [ ] Remove `shift-left`, `shift-right` and `shift-region` from `hooks/text-mode-hook.el`: they
+- [x] Remove `shift-left`, `shift-right` and `shift-region` from `hooks/text-mode-hook.el`: they
   take `M-.` and `M-,` (Xref) in text, Org, YAML, XML, LaTeX and Markdown buffers. `C-x TAB`, then
   the arrows, shifts a region. Remove the `keymap-local-unset` lines of
   `hooks/markdown-ts-mode-hook.el` too, which stop working once a plain text buffer has been

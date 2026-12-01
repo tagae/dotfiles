@@ -17,10 +17,6 @@
 (visual-line-mode 1)
 (visual-wrap-prefix-mode 1)
 
-;; Give back Xref, which text-mode-hook binds to region shifting.
-(keymap-local-unset "M-." t)
-(keymap-local-unset "M-," t)
-
 ;; Lint, format, complete and follow links through Eglot (rumdl).
 (when (executable-find "rumdl")
   (eglot-ensure))
