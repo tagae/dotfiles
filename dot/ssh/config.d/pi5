@@ -1,6 +1,15 @@
-Host pi5.local
+# Under either name, use `pi5.local` while it answers, as on the home network, and `pi5` otherwise,
+# as over the VPN.
+Match originalhost pi5,pi5.local exec "/usr/bin/nc -z -G 1 pi5.local 22 2>/dev/null"
+HostName pi5.local
+
+Match originalhost pi5,pi5.local
+HostName pi5
+
+Host pi5 pi5.local
 User tagae
 ForwardAgent yes
 ControlMaster auto
 ControlPath ~/.ssh/cm-%r@%h:%p
 ControlPersist 10m
+RemoteForward /run/user/1000/gnupg/S.gpg-agent /Users/tagae/.gnupg/S.gpg-agent.extra
