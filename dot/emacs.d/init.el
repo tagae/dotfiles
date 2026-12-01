@@ -147,9 +147,9 @@
 
 ;; --- Windows
 
-;; Navigate windows with M-<arrows>.
-(windmove-default-keybindings 'meta)
-(setq windmove-wrap-around t)
+;; Cycle through the windows. A terminal cannot send M-<arrows> as such: Terminal.app sends M-b
+;; and M-f for Option with Left and Right.
+(keymap-global-set "M-o" #'other-window)
 
 ;; Resize the selected window to the golden ratio.
 (use-package golden-ratio
@@ -524,13 +524,7 @@
                                          (and (outline-on-heading-p) command))))
       ;; A terminal sends TAB and RET, rather than <tab> and <return>.
       (keymap-set markdown-ts-in-table-mode-map "TAB" #'markdown-ts-table-next-cell)
-      (keymap-set markdown-ts-in-table-mode-map "RET" #'markdown-ts-table-next-row)
-      ;; Leave M-<arrows> to windmove.
-      (dolist (map (list markdown-ts-mode-map markdown-ts-in-table-mode-map))
-        (dolist (arrow '("<left>" "<right>" "<up>" "<down>"))
-          (let ((command (keymap-lookup map (concat "M-" arrow))))
-            (keymap-unset map (concat "M-" arrow) t)
-            (keymap-set map (concat "C-c " arrow) command))))))
+      (keymap-set markdown-ts-in-table-mode-map "RET" #'markdown-ts-table-next-row)))
 
 ;; Older versions of Emacs, as in Debian, get the external mode instead.
 (unless (locate-library "markdown-ts-mode")

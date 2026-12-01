@@ -98,7 +98,7 @@ Resolve Emacs shortcut conflicts
 - [x] In the same file, drop the `C-M-<arrow>` and `C-S-<arrow>` bindings: Terminal.app does not
   send the latter. By default, backward slurp and barf are on `C-M-<left>` and `C-M-<right>`
   (typed as `ESC`, then `C-<left>` or `C-<right>`), and `C-M-f` and `C-M-b` move by sexp anyway.
-- [ ] Move `windmove` off `M-<arrows>`, for example to `M-o` for `other-window`, which is unbound.
+- [x] Move `windmove` off `M-<arrows>`, for example to `M-o` for `other-window`, which is unbound.
   Terminal.app sends `M-b` and `M-f` for Option with Left and Right, so these move by word, and
   changing windows takes `ESC`, then an arrow. (Option with Up and Down is unchecked: try `C-h k`.)
   Org then gets back its `M-<arrow>` commands, and the workarounds for `windmove` can go from the
