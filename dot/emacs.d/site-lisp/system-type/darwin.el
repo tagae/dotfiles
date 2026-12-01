@@ -1,8 +1,5 @@
 ;; -*- lexical-binding: t -*-
 
-(add-to-list 'load-path "/opt/local/share/emacs/site-lisp")
-(add-to-list 'load-path "/opt/local/share/emacs/site-lisp/slime")
-
 (setq trash-directory "~/.Trash/emacs")
 
 (if (executable-find "gls") ; GNU ls, from `coreutils'

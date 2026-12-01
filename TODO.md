@@ -131,7 +131,7 @@ Remove dead Emacs configuration
 - [x] Remove the uses of other packages that are not installed: `smartparens`
   (`hooks/TeX-mode-hook.el`), `move-text` (`hooks/text-mode-hook.el`), `idle-highlight-mode`
   (`hooks/prog-mode-hook.el`) and `exec-path-from-shell` (`site-lisp/system-type/darwin.el`).
-- [ ] Remove the MacPorts load paths from `darwin.el`: `/opt/local/share/emacs/site-lisp` does not
+- [x] Remove the MacPorts load paths from `darwin.el`: `/opt/local/share/emacs/site-lisp` does not
   exist.
 - [ ] Delete `site-lisp/window-system`, the code in `init.el` that loads it, and
   `site-lisp/system-type/cygwin.el`.
