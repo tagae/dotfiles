@@ -115,7 +115,6 @@ export JSDOCTEMPLATEDIR="$JSDOCDIR/templates/jsdoc"
 
 ## node.js
 prependpath PATH "$HOME/.npm/bin" # see ~/.npmrc
-export PATH="node_modules/.bin:$PATH" # locally installed commands
 
 ## Slime
 prependpath INFOPATH $HOME/Applications/lib/lisp/slime/doc
@@ -160,15 +159,6 @@ prependpath PATH "$HOME/.cabal/bin"
 if [ -d $HOME/.sdkman/ ]; then
     load $HOME/.sdkman/bin/sdkman-init.sh
 fi
-
-## AWS
-export EC2_HOME="$HOME"/Applications/opt/ec2-api-tools
-prependpath PATH "$EC2_HOME/bin"
-if [ -f $HOME/.aws/credentials ]; then
-    export AWS_ACCESS_KEY="$(awk '/aws_access_key_id/ {print $3}' $HOME/.aws/credentials)"
-    export AWS_SECRET_KEY="$(awk '/aws_secret_access_key/ {print $3}' $HOME/.aws/credentials)"
-fi
-export EC2_URL=https://ec2.eu-west-1.amazonaws.com
 
 # NVM
 export NVM_DIR="$HOME/.nvm"
