@@ -78,7 +78,7 @@ Provision hosts through `~/.settle`
 - [x] Link `dot/config/rumdl/rumdl.toml` into `~/.config/rumdl` in
   `roles/emacs/tasks/main.yaml`: nothing links it, so rumdl, which also formats Markdown in
   Emacs, uses its default style.
-- [ ] Link what is only linked by hand on this Mac: the Fish functions `pi4`, `pi5` and `unesc`,
+- [x] Link what is only linked by hand on this Mac: the Fish functions `pi4`, `pi5` and `unesc`,
   and `dot/ssh/config.d/pi4` and `pi5`. The `unesc` link is broken, as it points to the old
   `share` directory.
 
