@@ -17,10 +17,10 @@ SSH or a serial console. A key binding is of use only if these can send it.
 Close security gaps
 -------------------
 
-- [ ] Remove `export PATH="node_modules/.bin:$PATH"` from `dot/sh.d/interactive.sh`: commands
+- [x] Remove `export PATH="node_modules/.bin:$PATH"` from `dot/sh.d/interactive.sh`: commands
   are then searched under the current directory first, so in Zsh or Bash, a
   `node_modules/.bin/git` in a cloned repository runs in place of Git. Confirmed in Zsh.
-- [ ] Remove the AWS block from the same file: it exports the keys of `~/.aws/credentials` to
+- [x] Remove the AWS block from the same file: it exports the keys of `~/.aws/credentials` to
   every process started from the shell, including sandboxed ones that may not read that file.
 - [ ] Remove the key files in `dot/ssh` that are no longer used, starting with
   `yubikey-5-nfc-no-touch`: the ones without `.pub` are private key stubs tracked in Git, and
@@ -33,7 +33,7 @@ Close security gaps
 Fix Emacs bugs
 --------------
 
-- [ ] First, add a CI test that loads the configuration in batch Emacs and opens a file of each
+- [x] First, add a CI test that loads the configuration in batch Emacs and opens a file of each
   type, so that the following items can be checked. Errors in mode hooks only show as messages
   (`File mode specification error`), so fail on those too.
 - [ ] Load `sg/treesit` in `init.el` only where Emacs has tree-sitter (29): on 28.2 (bookworm),

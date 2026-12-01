@@ -11,6 +11,15 @@ jobs:
     - name: Check dotfiles spec
       run: ./spec/dotfiles.spec
 
+  emacs:
+    runs-on: macos-latest
+    steps:
+    - uses: actions/checkout@v1
+    - name: Install Emacs and Aspell
+      run: brew install emacs aspell
+    - name: Open a file of each type
+      run: ./spec/emacs.sh
+
   macos:
     runs-on: macos-latest
     steps:
