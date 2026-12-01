@@ -317,9 +317,8 @@
 ;; ===[ S E S S I O N S ]===
 
 ;; Save point position between sessions.
-(require 'saveplace)
-(setq-default save-place t)
 (setq save-place-file (expand-file-name "saveplace" emacs-state-dir))
+(save-place-mode 1)
 
 
 ;; ===[ A C C E L E R A T O R S ]===
