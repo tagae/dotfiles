@@ -117,7 +117,7 @@ Remove dead Emacs configuration
   there is `global-completion-preview-mode` (30).
 - [x] Delete `ido-completing-read+`, `ido-at-point` and `flx-ido`, which never load for the same
   reason.
-- [ ] Delete `xclip`: `xclip-mode` is never enabled. To copy to the Mac clipboard, if wanted, have
+- [x] Delete `xclip`: `xclip-mode` is never enabled. To copy to the Mac clipboard, if wanted, have
   `interprogram-cut-function` call `pbcopy`. Terminal.app reportedly ignores OSC 52, so the
   terminal clipboard support of Emacs does not help.
 - [ ] Remove `C-c j b` and `C-c j W` from `keys.el`: `ace-jump-buffer` and `ace-window` are not

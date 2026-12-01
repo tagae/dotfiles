@@ -347,10 +347,6 @@
        (window-system-config (concat "window-system/" base-name)))
   (load window-system-config 'optional))
 
-;; Share the clipboard with the window system from within a terminal.
-(use-package xclip
-    :ensure t)
-
 
 ;; ===[ T O O L S ]===
 
