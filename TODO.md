@@ -73,7 +73,7 @@ Provision hosts through `~/.settle`
 - [x] Install `bash-language-server` on Debian and `gopls` on `pi4`, or call `eglot-ensure` only
   where `executable-find` finds the server, in `hooks/sh-base-mode-hook.el` and the Go hooks.
   `~/.settle` installs neither there, and without them these files open with a warning.
-- [ ] Turn off the Mission Control shortcuts on `Ctrl`+arrows in `roles/macos/tasks/keyboard.yaml`:
+- [x] Turn off the Mission Control shortcuts on `Ctrl`+arrows in `roles/macos/tasks/keyboard.yaml`:
   they are off on this Mac, but on a new one they would take Paredit's slurp and barf keys.
 - [ ] Link `dot/config/rumdl/rumdl.toml` into `~/.config/rumdl` in
   `roles/emacs/tasks/main.yaml`: nothing links it, so rumdl, which also formats Markdown in
