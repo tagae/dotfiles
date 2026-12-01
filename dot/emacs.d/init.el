@@ -211,14 +211,6 @@
     (setq undo-tree-history-directory-alist
           (list (cons "" (expand-file-name "undo-tree" emacs-state-dir)))))
 
-;; --- Completion
-
-(use-package company
-    :ensure t
-    :defer t
-    :diminish
-    :config (global-company-mode 1))
-
 
 ;; ===[ W H I T E S P A C E ]===
 
@@ -552,11 +544,6 @@
     :ensure t
     :defer t
     :diminish)
-
-(use-package company-elisp
-    :after (company elisp-mode)
-    :config
-    (push 'company-elisp company-backends))
 
 ;; --- Common Lisp
 

@@ -112,7 +112,7 @@ Resolve Emacs shortcut conflicts
 Remove dead Emacs configuration
 -------------------------------
 
-- [ ] Delete `company` and `company-elisp` from `init.el`: with `:defer t`, nothing loads Company,
+- [x] Delete `company` and `company-elisp` from `init.el`: with `:defer t`, nothing loads Company,
   so it is never enabled. It no longer ships `company-elisp` either. For suggestions as you type,
   there is `global-completion-preview-mode` (30).
 - [ ] Delete `ido-completing-read+`, `ido-at-point` and `flx-ido`, which never load for the same
