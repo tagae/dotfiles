@@ -43,7 +43,7 @@ Fix Emacs bugs
   `(require 'saveplace)`.
 - [x] Delete `hooks/java-mode-hook.el`: `smartparens` is not installed, so opening a Java file
   signals an error.
-- [ ] Remove the `M-t` bindings from `keys.el`: `M-t p` calls `transpose-params`, which does not
+- [x] Remove the `M-t` bindings from `keys.el`: `M-t p` calls `transpose-params`, which does not
   exist. The others repeat `M-t` (words), `C-x C-t` (lines) and `C-M-t` (sexps).
 - [ ] Move `org-startup-indented` from `hooks/org-mode-hook.el` to `init.el`: the hook sets it too
   late for the first Org buffer.
