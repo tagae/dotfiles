@@ -126,7 +126,7 @@ Remove dead Emacs configuration
 - [x] Remove the Clojure block, `slime` and `password-store` from `init.el`, or install their
   tools through `~/.settle`: they need `clojure`, `sbcl` and `pass`, which the Mac lacks and
   `~/.settle` does not install.
-- [ ] Delete `hooks/after-init-hook.el`, which is empty, and the hooks of modes that are not
+- [x] Delete `hooks/after-init-hook.el`, which is empty, and the hooks of modes that are not
   installed: `haskell-mode-hook.el`, `js2-mode-hook.el` and `typescript-mode-hook.el`.
 - [ ] Remove the uses of other packages that are not installed: `smartparens`
   (`hooks/TeX-mode-hook.el`), `move-text` (`hooks/text-mode-hook.el`), `idle-highlight-mode`
