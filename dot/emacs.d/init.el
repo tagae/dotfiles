@@ -325,23 +325,6 @@
       ido-use-virtual-buffers 'auto
       ido-default-buffer-method 'selected-window)
 
-(use-package ido-completing-read+
-    :ensure t
-    :defer t
-    :config (ido-ubiquitous-mode 1))
-
-(use-package ido-at-point
-    :ensure t
-    :defer t
-    :config (ido-at-point-mode 1))
-
-(use-package flx-ido
-    :ensure t
-    :defer t
-    :config
-    (flx-ido-mode 1)
-    (setq ido-use-faces nil))
-
 ;; Interactive M-x.
 (use-package smex
     :ensure t

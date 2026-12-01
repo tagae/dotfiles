@@ -115,7 +115,7 @@ Remove dead Emacs configuration
 - [x] Delete `company` and `company-elisp` from `init.el`: with `:defer t`, nothing loads Company,
   so it is never enabled. It no longer ships `company-elisp` either. For suggestions as you type,
   there is `global-completion-preview-mode` (30).
-- [ ] Delete `ido-completing-read+`, `ido-at-point` and `flx-ido`, which never load for the same
+- [x] Delete `ido-completing-read+`, `ido-at-point` and `flx-ido`, which never load for the same
   reason.
 - [ ] Delete `xclip`: `xclip-mode` is never enabled. To copy to the Mac clipboard, if wanted, have
   `interprogram-cut-function` call `pbcopy`. Terminal.app reportedly ignores OSC 52, so the
