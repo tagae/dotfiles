@@ -142,7 +142,7 @@ Do not run `M-x package-autoremove` as things stand: it would also remove `snazz
 Drop Emacs settings that repeat built-ins
 -----------------------------------------
 
-- [ ] Delete `hooks/before-save-hook.el`: the `auto-cleanup` action of Whitespace mode already
+- [x] Delete `hooks/before-save-hook.el`: the `auto-cleanup` action of Whitespace mode already
   removes trailing blanks on save.
 - [ ] Remove `C-c j d`, `C-c j 4 d` and their autoloads from `keys.el`: use `C-x C-j` and
   `C-x 4 C-j` (28).
