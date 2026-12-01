@@ -387,6 +387,12 @@
       ispell-dictionary "british"
       ispell-extra-args '("--sug-mode=ultra" "--keyboard=dvorak"))
 
+;; --- flyspell
+
+;; Leave `C-M-i' to completion. Correct words with `M-$', as a terminal cannot send the `C-;',
+;; `C-,' and `C-.' of Flyspell. Set before Flyspell loads, as it reads this when loading.
+(setq flyspell-use-meta-tab nil)
+
 ;; --- eshell
 
 (setq eshell-history-file-name

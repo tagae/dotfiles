@@ -90,7 +90,7 @@ Resolve Emacs shortcut conflicts
   the arrows, shifts a region. Remove the `keymap-local-unset` lines of
   `hooks/markdown-ts-mode-hook.el` too, which stop working once a plain text buffer has been
   opened.
-- [ ] Set `flyspell-use-meta-tab` to nil before Flyspell loads: Flyspell takes `C-M-i`
+- [x] Set `flyspell-use-meta-tab` to nil before Flyspell loads: Flyspell takes `C-M-i`
   (completion) in code and prose. Its `C-;`, `C-,` and `C-.` cannot be typed in a terminal, so
   correct words with `M-$`.
 - [ ] In `hooks/paredit-mode-hook.el`, unbind `M-?` and `M-s`, and bind `paredit-splice-sexp` to
