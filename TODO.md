@@ -52,7 +52,7 @@ Fix Emacs bugs
 - [x] Edit `.ts` files in `typescript-ts-mode` (29) rather than `fundamental-mode`: add it to
   `treesit-enabled-modes` (31), and its grammar to `sg:treesit-builtin-grammars`, from which
   `~/.settle` installs it.
-- [ ] Use `setq-local` in `hooks/sh-base-mode-hook.el`, or delete the ebuild settings if no host
+- [x] Use `setq-local` in `hooks/sh-base-mode-hook.el`, or delete the ebuild settings if no host
   needs them: with `setq-default`, one ebuild changes the indentation of every buffer.
 - [ ] Move backups and auto-save files from `emacs-tmp-dir` to the `state` directory, as the system
   cleans up temporary files.
