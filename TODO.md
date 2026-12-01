@@ -66,9 +66,9 @@ Provision hosts through `~/.settle`
   settings there, which Skim overrides, and the `kpdf` one.
 - [x] Install the `texlive` formula in the same file: it is on this Mac, but a new one would get
   AUCTeX without TeX.
-- [ ] Install `aspell` and `aspell-en` in `roles/emacs/tasks/Debian.yaml`: `~/.settle` installs
+- [x] Install `aspell` and `aspell-en` in `roles/emacs/tasks/Debian.yaml`: `~/.settle` installs
   Aspell on macOS only, and without it Flyspell fails in text and code files.
-- [ ] Always install `emacs-nox` in that file, and drop `is_headless`: only `bin/settle` sets it,
+- [x] Always install `emacs-nox` in that file, and drop `is_headless`: only `bin/settle` sets it,
   so `pi4` and `pi5` get graphical Emacs.
 - [ ] Install `bash-language-server` on Debian and `gopls` on `pi4`, or call `eglot-ensure` only
   where `executable-find` finds the server, in `hooks/sh-base-mode-hook.el` and the Go hooks.
