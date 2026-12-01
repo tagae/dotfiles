@@ -122,7 +122,7 @@ Remove dead Emacs configuration
   terminal clipboard support of Emacs does not help.
 - [x] Remove `C-c j b` and `C-c j W` from `keys.el`: `ace-jump-buffer` and `ace-window` are not
   installed.
-- [ ] Remove `deft`: its directory, `~/Projects/notes`, does not exist on the Mac.
+- [x] Remove `deft`: its directory, `~/Projects/notes`, does not exist on the Mac.
 - [ ] Remove the Clojure block, `slime` and `password-store` from `init.el`, or install their
   tools through `~/.settle`: they need `clojure`, `sbcl` and `pass`, which the Mac lacks and
   `~/.settle` does not install.

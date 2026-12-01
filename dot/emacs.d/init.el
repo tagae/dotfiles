@@ -400,18 +400,6 @@
     :ensure t
     :load-path "/usr/local/share/emacs/site-lisp/pass")
 
-;; --- deft
-
-(use-package deft
-    :ensure t
-    :bind ([f8] . deft)
-    :config
-    (setq deft-extension "text")
-    (setq deft-directory "~/Projects/notes")
-    (setq deft-text-mode (if (locate-library "markdown-ts-mode")
-                             'markdown-ts-mode
-                           'markdown-mode)))
-
 
 ;; ===[ C U S T O M I Z A T I O N ]===
 
