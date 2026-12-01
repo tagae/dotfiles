@@ -75,7 +75,7 @@ Provision hosts through `~/.settle`
   `~/.settle` installs neither there, and without them these files open with a warning.
 - [x] Turn off the Mission Control shortcuts on `Ctrl`+arrows in `roles/macos/tasks/keyboard.yaml`:
   they are off on this Mac, but on a new one they would take Paredit's slurp and barf keys.
-- [ ] Link `dot/config/rumdl/rumdl.toml` into `~/.config/rumdl` in
+- [x] Link `dot/config/rumdl/rumdl.toml` into `~/.config/rumdl` in
   `roles/emacs/tasks/main.yaml`: nothing links it, so rumdl, which also formats Markdown in
   Emacs, uses its default style.
 - [ ] Link what is only linked by hand on this Mac: the Fish functions `pi4`, `pi5` and `unesc`,
