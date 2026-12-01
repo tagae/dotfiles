@@ -11,8 +11,9 @@ The Emacs findings were checked against Emacs 31.1. A number in brackets is the 
 version that has the feature. Debian ships older versions (30.1 in trixie, 28.2 in bookworm), so
 guard whatever needs a newer Emacs than a host has.
 
-Emacs runs only in terminals: in Terminal.app on the Mac, possibly inside tmux, and on Linux over
-SSH or a serial console. A key binding is of use only if these can send it.
+Emacs runs mostly in terminals: in Terminal.app on the Mac, possibly inside tmux, and on Linux over
+SSH or a serial console. A key binding is of use there only if these can send it. Some machines run
+Emacs with a GUI, so keep the settings for graphical frames.
 
 Close security gaps
 -------------------
@@ -133,10 +134,7 @@ Remove dead Emacs configuration
   (`hooks/prog-mode-hook.el`) and `exec-path-from-shell` (`site-lisp/system-type/darwin.el`).
 - [x] Remove the MacPorts load paths from `darwin.el`: `/opt/local/share/emacs/site-lisp` does not
   exist.
-- [x] Delete `site-lisp/window-system`, the code in `init.el` that loads it, and
-  `site-lisp/system-type/cygwin.el`.
-- [ ] Remove `blink-cursor-mode`, `tool-bar-mode`, `scroll-bar-mode` and `indicate-empty-lines`
-  from `init.el`: they only affect graphical frames.
+- [x] Delete `site-lisp/system-type/cygwin.el`.
 - [ ] Delete the unused packages `format-all` (with `inheritenv` and `language-id`),
   `xterm-color`, `catppuccin-theme`, `spinner`, `s`, `f`, `ht` and `lv`.
 - [ ] Delete the `markdown-mode` package where Emacs has `markdown-ts-mode` (31).
