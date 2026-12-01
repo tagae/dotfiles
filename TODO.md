@@ -70,7 +70,7 @@ Provision hosts through `~/.settle`
   Aspell on macOS only, and without it Flyspell fails in text and code files.
 - [x] Always install `emacs-nox` in that file, and drop `is_headless`: only `bin/settle` sets it,
   so `pi4` and `pi5` get graphical Emacs.
-- [ ] Install `bash-language-server` on Debian and `gopls` on `pi4`, or call `eglot-ensure` only
+- [x] Install `bash-language-server` on Debian and `gopls` on `pi4`, or call `eglot-ensure` only
   where `executable-find` finds the server, in `hooks/sh-base-mode-hook.el` and the Go hooks.
   `~/.settle` installs neither there, and without them these files open with a warning.
 - [ ] Turn off the Mission Control shortcuts on `Ctrl`+arrows in `roles/macos/tasks/keyboard.yaml`:
