@@ -89,6 +89,3 @@
 
 (autoload 'dired-jump-other-window "dired-x"
   "Like dired-jump but in other window." t)
-
-(global-set-key (kbd "C-c j b") 'ace-jump-buffer) ; 'buffer'
-(global-set-key (kbd "C-c j W") 'ace-window) ; 'window'

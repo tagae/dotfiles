@@ -120,7 +120,7 @@ Remove dead Emacs configuration
 - [x] Delete `xclip`: `xclip-mode` is never enabled. To copy to the Mac clipboard, if wanted, have
   `interprogram-cut-function` call `pbcopy`. Terminal.app reportedly ignores OSC 52, so the
   terminal clipboard support of Emacs does not help.
-- [ ] Remove `C-c j b` and `C-c j W` from `keys.el`: `ace-jump-buffer` and `ace-window` are not
+- [x] Remove `C-c j b` and `C-c j W` from `keys.el`: `ace-jump-buffer` and `ace-window` are not
   installed.
 - [ ] Remove `deft`: its directory, `~/Projects/notes`, does not exist on the Mac.
 - [ ] Remove the Clojure block, `slime` and `password-store` from `init.el`, or install their
