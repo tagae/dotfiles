@@ -429,8 +429,9 @@
     :config
     (setq deft-extension "text")
     (setq deft-directory "~/Projects/notes")
-    (when (locate-library "markdown-mode")
-      (setq deft-text-mode 'markdown-mode)))
+    (setq deft-text-mode (if (locate-library "markdown-ts-mode")
+                             'markdown-ts-mode
+                           'markdown-mode)))
 
 
 ;; ===[ C U S T O M I Z A T I O N ]===
@@ -460,14 +461,19 @@
 
 ;; Servers are started by the `*-mode-hook' files (see the `hooks' directory).
 ;; Eglot already knows `bash-language-server' (diagnostics through ShellCheck,
-;; formatting through shfmt), so only `fish-lsp' and `tcl-ls' need registering.
+;; formatting through shfmt), so only `fish-lsp', `tcl-ls' and `rumdl' need
+;; registering.
 (use-package eglot
     :custom
     (eglot-autoshutdown t)
     (eglot-events-buffer-config '(:size 0))
+    ;; Render documentation with the built-in Markdown viewer, where there is one.
+    (eglot-documentation-renderer (and (locate-library "markdown-ts-mode")
+                                       'markdown-ts-view-mode))
     :config
     (add-to-list 'eglot-server-programs '(fish-mode . ("fish-lsp" "start")))
     (add-to-list 'eglot-server-programs '(tcl-mode . ("tcl-ls")))
+    (add-to-list 'eglot-server-programs '(markdown-ts-mode . ("rumdl" "server")))
     :bind (:map eglot-mode-map
            ("C-c e a" . eglot-code-actions)
            ("C-c e d" . flymake-show-buffer-diagnostics)
@@ -496,9 +502,33 @@
 
 ;; --- Markup
 
-(use-package markdown-mode
-    :ensure t
-    :defer t)
+;; `markdown-ts-mode' is built in as of Emacs 31.
+(when (locate-library "markdown-ts-mode")
+  (use-package markdown-ts-mode
+      :ensure nil ; built in
+      :mode "\\.\\(?:md\\|markdown\\)\\'"
+      :commands markdown-ts-view-mode
+      :config
+      ;; Outside headings, let TAB indent and complete as usual.
+      (keymap-set markdown-ts-mode-map "TAB"
+                  `(menu-item "" markdown-ts-outline-cycle
+                              :filter ,(lambda (command)
+                                         (and (outline-on-heading-p) command))))
+      ;; A terminal sends TAB and RET, rather than <tab> and <return>.
+      (keymap-set markdown-ts-in-table-mode-map "TAB" #'markdown-ts-table-next-cell)
+      (keymap-set markdown-ts-in-table-mode-map "RET" #'markdown-ts-table-next-row)
+      ;; Leave M-<arrows> to windmove.
+      (dolist (map (list markdown-ts-mode-map markdown-ts-in-table-mode-map))
+        (dolist (arrow '("<left>" "<right>" "<up>" "<down>"))
+          (let ((command (keymap-lookup map (concat "M-" arrow))))
+            (keymap-unset map (concat "M-" arrow) t)
+            (keymap-set map (concat "C-c " arrow) command))))))
+
+;; Older versions of Emacs, as in Debian, get the external mode instead.
+(unless (locate-library "markdown-ts-mode")
+  (use-package markdown-mode
+      :ensure t
+      :defer t))
 
 (use-package tex
     :ensure auctex

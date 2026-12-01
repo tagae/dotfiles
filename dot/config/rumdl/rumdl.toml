@@ -1,0 +1,30 @@
+# Markdown style for projects without a rumdl or markdownlint configuration.
+#
+# See https://rumdl.dev/global-settings/.
+
+# Underline H1 and H2.
+[MD003]
+style = "setext-with-atx"
+
+# Allow two blank lines, to set sections apart.
+[MD012]
+maximum = 2
+
+# Tables have no length limit, so that they stay aligned.
+[MD013]
+line-length = 100
+tables = false
+
+# A front matter title is metadata. Counting it as an H1 would demote every
+# heading of the document.
+[MD025]
+front-matter-title = ""
+
+# Emacs ends sentences with two spaces.
+[MD064]
+allow-sentence-double-space = true
+
+# Align table columns, as `markdown-ts-mode' does with `sg/markdown'.
+[MD060]
+enabled = true
+style = "aligned-no-space"

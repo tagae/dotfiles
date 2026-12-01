@@ -15,17 +15,38 @@
 Revisions are pinned because newer grammars are built against a tree-sitter
 ABI that the tree-sitter library shipped with Emacs may not support.")
 
-(setq treesit-language-source-alist sg:treesit-language-sources)
+;; Keep the sources that already loaded modes have registered.
+(dolist (source sg:treesit-language-sources)
+  (setf (alist-get (car source) treesit-language-source-alist) (cdr source)))
+
+(defconst sg:treesit-builtin-grammars
+  '((markdown-ts-mode markdown markdown-inline)
+    (yaml-ts-mode yaml)
+    (toml-ts-mode toml)
+    (html-ts-mode html))
+  "Grammars to install at the revision pinned by the built-in mode using them.
+Each element has the form (MODE LANGUAGE...).  Modes that this Emacs lacks are
+skipped.")
+
+(defun sg:treesit-wanted-languages ()
+  "Return the languages whose grammars should be installed."
+  (let ((languages (mapcar #'car sg:treesit-language-sources)))
+    (pcase-dolist (`(,mode . ,grammars) sg:treesit-builtin-grammars)
+      ;; Loading a mode adds its revisions to `treesit-language-source-alist'.
+      (when (require mode nil t)
+        (dolist (language grammars)
+          (when (assq language treesit-language-source-alist)
+            (setq languages (append languages (list language)))))))
+    languages))
 
 (defun sg:treesit-install-missing-grammars ()
-  "Install the grammars in `sg:treesit-language-sources' that are missing.
+  "Install the grammars of `sg:treesit-wanted-languages' that are missing.
 Print the installed languages, if any."
   (let (installed)
-    (dolist (source sg:treesit-language-sources)
-      (let ((language (car source)))
-        (unless (treesit-language-available-p language)
-          (treesit-install-language-grammar language)
-          (push language installed))))
+    (dolist (language (sg:treesit-wanted-languages))
+      (unless (treesit-language-available-p language)
+        (treesit-install-language-grammar language)
+        (push language installed)))
     (when installed
       (princ (format "installed: %s\n" (nreverse installed))))))
 
