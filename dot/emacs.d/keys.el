@@ -72,9 +72,6 @@
 (global-set-key (kbd "C-c l s") 'sort-lines) ; 'sort'
 (global-set-key (kbd "C-c l u") 'delete-duplicate-lines) ; 'uniq'
 
-;; Turn on the menu bar for exploring new modes.
-(global-set-key (kbd "C-<f10>") 'menu-bar-mode)
-
 
 ;;; ---[ Package-specific customisations ]---
 

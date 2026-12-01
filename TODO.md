@@ -104,7 +104,7 @@ Resolve Emacs shortcut conflicts
   Org then gets back its `M-<arrow>` commands, and the workarounds for `windmove` can go from the
   Markdown setup in `init.el` and from `hooks/paredit-mode-hook.el`. The alternative is to change
   the key mappings of the Terminal profile, in `roles/macos/files/Snazzy.terminal`.
-- [ ] Remove `C-<f10>` from `keys.el`: Terminal.app does not send it. `M-x menu-bar-mode` remains.
+- [x] Remove `C-<f10>` from `keys.el`: Terminal.app does not send it. `M-x menu-bar-mode` remains.
 - [ ] Try the bindings over a serial console (untested): `TERM` decides which arrow and function
   keys Emacs decodes, flow control may take `C-s` and `C-q`, and the serial client may take a key
   (`screen` takes `C-a`).
