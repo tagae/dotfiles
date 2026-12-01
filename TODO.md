@@ -123,7 +123,7 @@ Remove dead Emacs configuration
 - [x] Remove `C-c j b` and `C-c j W` from `keys.el`: `ace-jump-buffer` and `ace-window` are not
   installed.
 - [x] Remove `deft`: its directory, `~/Projects/notes`, does not exist on the Mac.
-- [ ] Remove the Clojure block, `slime` and `password-store` from `init.el`, or install their
+- [x] Remove the Clojure block, `slime` and `password-store` from `init.el`, or install their
   tools through `~/.settle`: they need `clojure`, `sbcl` and `pass`, which the Mac lacks and
   `~/.settle` does not install.
 - [ ] Delete `hooks/after-init-hook.el`, which is empty, and the hooks of modes that are not
@@ -199,9 +199,9 @@ Replace external Emacs packages with built-in features
 
 ### Keep
 
-No built-in feature compares with `magit`, `paredit`, `auctex`, `slime`, `fish-mode`,
-`hcl-mode`, `expand-region`, `ace-jump-mode`, `golden-ratio` or `password-store`. Keep
-`snazzy-theme` too, unless a built-in theme will do.
+No built-in feature compares with `magit`, `paredit`, `auctex`, `fish-mode`, `hcl-mode`,
+`expand-region`, `ace-jump-mode` or `golden-ratio`. Keep `snazzy-theme` too, unless a built-in
+theme will do.
 
 Restructure the Emacs hooks
 ---------------------------

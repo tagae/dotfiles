@@ -393,13 +393,6 @@
     :ensure t
     :defer t)
 
-;; --- pass
-
-(use-package password-store
-    :if (executable-find "pass")
-    :ensure t
-    :load-path "/usr/local/share/emacs/site-lisp/pass")
-
 
 ;; ===[ C U S T O M I Z A T I O N ]===
 
@@ -511,40 +504,3 @@
     :ensure t
     :defer t
     :diminish)
-
-;; --- Common Lisp
-
-(use-package slime
-    :if (executable-find "sbcl")
-    :ensure t
-    :defer t
-    :config
-    (setq inferior-lisp-program "sbcl")
-    (setq slime-contribs '(slime-fancy)))
-
-;; --- Clojure
-
-(when (executable-find "clojure")
-  (use-package clojure-mode
-      :ensure t
-      :defer t
-      :diminish "clj")
-  (use-package clojure-mode-extra-font-locking
-      :ensure t
-      :after clojure-mode)
-  (use-package projectile
-      :ensure t
-      :defer t
-      :diminish "prj"
-      :bind-keymap
-      ("C-c p" . projectile-command-map)
-      :init
-      (setq projectile-known-projects-file
-            (expand-file-name "projectile-bookmarks.eld" emacs-state-dir)))
-  (use-package cider
-      :ensure t
-      :defer t
-      :diminish "clj"
-      :config
-      (projectile-mode 1))
-  (add-hook 'clojure-mode-hook #'paredit-mode))
