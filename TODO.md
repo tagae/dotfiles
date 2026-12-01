@@ -41,7 +41,7 @@ Fix Emacs bugs
 - [x] Save cursor positions again: `(setq-default save-place t)` in `init.el` no longer turns the
   feature on. Set `save-place-file`, then call `(save-place-mode 1)`, and drop
   `(require 'saveplace)`.
-- [ ] Delete `hooks/java-mode-hook.el`: `smartparens` is not installed, so opening a Java file
+- [x] Delete `hooks/java-mode-hook.el`: `smartparens` is not installed, so opening a Java file
   signals an error.
 - [ ] Remove the `M-t` bindings from `keys.el`: `M-t p` calls `transpose-params`, which does not
   exist. The others repeat `M-t` (words), `C-x C-t` (lines) and `C-M-t` (sexps).
