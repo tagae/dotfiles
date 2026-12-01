@@ -93,9 +93,9 @@ Resolve Emacs shortcut conflicts
 - [x] Set `flyspell-use-meta-tab` to nil before Flyspell loads: Flyspell takes `C-M-i`
   (completion) in code and prose. Its `C-;`, `C-,` and `C-.` cannot be typed in a terminal, so
   correct words with `M-$`.
-- [ ] In `hooks/paredit-mode-hook.el`, unbind `M-?` and `M-s`, and bind `paredit-splice-sexp` to
+- [x] In `hooks/paredit-mode-hook.el`, unbind `M-?` and `M-s`, and bind `paredit-splice-sexp` to
   `M-s s`: Paredit takes `xref-find-references` and the search keys, such as `M-s o`.
-- [ ] In the same file, drop the `C-M-<arrow>` and `C-S-<arrow>` bindings: Terminal.app does not
+- [x] In the same file, drop the `C-M-<arrow>` and `C-S-<arrow>` bindings: Terminal.app does not
   send the latter. By default, backward slurp and barf are on `C-M-<left>` and `C-M-<right>`
   (typed as `ESC`, then `C-<left>` or `C-<right>`), and `C-M-f` and `C-M-b` move by sexp anyway.
 - [ ] Move `windmove` off `M-<arrows>`, for example to `M-o` for `other-window`, which is unbound.
