@@ -54,9 +54,9 @@ Fix Emacs bugs
   `~/.settle` installs it.
 - [x] Use `setq-local` in `hooks/sh-base-mode-hook.el`, or delete the ebuild settings if no host
   needs them: with `setq-default`, one ebuild changes the indentation of every buffer.
-- [ ] Move backups and auto-save files from `emacs-tmp-dir` to the `state` directory, as the system
+- [x] Move backups and auto-save files from `emacs-tmp-dir` to the `state` directory, as the system
   cleans up temporary files.
-- [ ] Correct `README.md`: the constant is `emacs-state-dir`, not `package-state-dir`.
+- [x] Correct `README.md`: the constant is `emacs-state-dir`, not `package-state-dir`.
 
 Provision hosts through `~/.settle`
 -----------------------------------

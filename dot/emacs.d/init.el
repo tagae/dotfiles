@@ -14,14 +14,6 @@
 
 (make-directory emacs-state-dir t)
 
-;; == tmp files
-
-(defconst emacs-tmp-dir
-  (format "%s%s/%s/" temporary-file-directory "emacs" (user-login-name))
-  "Stores temporary files.")
-
-(make-directory emacs-tmp-dir t)
-
 ;; == site lisp
 
 (add-to-list 'load-path (expand-file-name "site-lisp" user-emacs-directory))
@@ -276,10 +268,15 @@
 ;; ===[ F I L E S ]===
 
 (defconst emacs-backup-dir
-  (expand-file-name "backups" emacs-tmp-dir)
+  (expand-file-name "backups/" emacs-state-dir)
   "Directory to store backup files.")
 
+(defconst emacs-auto-save-dir
+  (expand-file-name "auto-save/" emacs-state-dir)
+  "Directory to store auto-save files.")
+
 (make-directory emacs-backup-dir t)
+(make-directory emacs-auto-save-dir t)
 
 ;; Make backup files.
 ;; (http://www.emacswiki.org/emacs/ForceBackups)
@@ -292,9 +289,9 @@
       delete-old-versions t ; be silent about deleting excess backup versions
       backup-by-copying t) ; don't clobber symlinks
 
-;; Store autosave files in tmp dir.
-(setq auto-save-file-name-transforms `((".*" ,emacs-tmp-dir t))
-      auto-save-list-file-prefix emacs-tmp-dir)
+;; Store auto-save files in the state directory, which the system does not clean up.
+(setq auto-save-file-name-transforms `((".*" ,emacs-auto-save-dir t))
+      auto-save-list-file-prefix (expand-file-name "auto-save-list/.saves-" emacs-state-dir))
 
 ;; Move files to trash when deleting.
 (setq delete-by-moving-to-trash t)

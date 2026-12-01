@@ -5,7 +5,7 @@ File organisation
 -----------------
 
 Packages which save state information should be configured to store
-their files under `package-state-dir` (by default, `~/.emacs.d/state`).
+their files under `emacs-state-dir` (by default, `~/.emacs.d/state`).
 
 Inside the state directory, the name of the file should be that of the package
 which owns the file, optionally followed by an informative suffix.
