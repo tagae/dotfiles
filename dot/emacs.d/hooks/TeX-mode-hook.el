@@ -4,11 +4,6 @@
 (visual-line-mode 1)
 (flyspell-mode 1)
 
-;; Use smartparens.
-(when (require 'smartparens nil 'recommended)
-  (require 'smartparens-latex)
-  (smartparens-mode 1))
-
 ;; For case-sensitive file systems, all AUCTeX-specific code could go in
 ;; TeX-mode-hook.el instead of here.
 (when (load "auctex" 'noerror 'nomessage)

@@ -12,6 +12,3 @@
 
 ; Go away, ugly (and ubiquitous) .DS_Store files.
 (add-to-list 'ido-ignore-files "\\.DS_Store")
-
-(when (require 'exec-path-from-shell nil 'recommended)
-  (exec-path-from-shell-initialize))
