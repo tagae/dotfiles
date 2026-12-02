@@ -9,8 +9,7 @@
 (when (load "auctex" 'noerror 'nomessage)
 
   (setq TeX-parse-self t
-        TeX-save-query nil ; autosave before compiling
-        TeX-PDF-mode t)
+        TeX-save-query nil) ; autosave before compiling
 
   (add-to-list 'TeX-command-list
                '("Make" "make %s.pdf" TeX-run-command t t
@@ -33,11 +32,6 @@
                  '("Skim"
                    "/Applications/Skim.app/Contents/SharedSupport/displayline %n %o %b"))
     (add-to-list 'TeX-view-program-selection '(output-pdf "Skim")))
-
-  (add-to-list 'TeX-command-list
-               '("TeX" "%`tex --synctex=1%(mode)%' %t"
-                 TeX-run-TeX nil (latex-mode context-mode)
-                 :help "Run TeX with SyncTeX support") t)
 
   ;; === end of PDF-TeX Sync support
 
