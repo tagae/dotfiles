@@ -130,8 +130,6 @@
 
 ;; --- Scrolling
 
-(put 'scroll-left 'disabled nil)
-
 ;; Avoid scroll “jumps” (scroll one line at a time).
 (setq scroll-conservatively 1)
 
@@ -169,21 +167,9 @@
 ;; Save other programs' selections before killing text.
 (setq save-interprogram-paste-before-kill t)
 
-;; Enable change region case commands.
-;; (off by default for the sake of novices)
-(put 'upcase-region 'disabled nil)
-(put 'downcase-region 'disabled nil)
-
-;; Enable narrowing commands.
-;; (off by default for the sake of novices)
-(put 'narrow-to-region 'disabled nil)
-(put 'narrow-to-page 'disabled nil)
-(put 'narrow-to-defun 'disabled nil)
-
-;; Enable erase-buffer command.
-;; (off by default for the sake of novices)
-;; See http://emacsredux.com/blog/2013/05/04/erase-buffer/
-(put 'erase-buffer 'disabled nil)
+;; Enable every command that Emacs disables for the sake of novices, such as changing the case
+;; of a region, narrowing and `erase-buffer'.
+(setq disabled-command-function nil)
 
 ;; Have TAB work as autocomplete if line already indented.
 (setq tab-always-indent 'complete)

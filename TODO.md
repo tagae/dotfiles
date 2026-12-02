@@ -159,7 +159,7 @@ Drop Emacs settings that repeat built-ins
   by default, and the added `TeX` command is never used, as the stock one comes first and already
   passes `--synctex`. In place of the `XeLaTeX` command of `hooks/LaTeX-mode-hook.el`, there is
   `TeX-engine`.
-- [ ] Replace the seven `(put ... 'disabled nil)` forms of `init.el` with
+- [x] Replace the seven `(put ... 'disabled nil)` forms of `init.el` with
   `(setq disabled-command-function nil)`, which enables every disabled command.
 
 Replace external Emacs packages with built-in features
