@@ -151,7 +151,7 @@ Drop Emacs settings that repeat built-ins
   `M-x ispell-buffer` the buffer. Terminal.app sends `M-<f6>` as `<f11>`, and does not send
   `C-<f6>`.
 - [x] Remove the `C-x g` binding from `init.el`: Magit binds it by default. Keep `C-x G`.
-- [ ] Remove `show-paren-mode` and `line-number-mode` from `init.el`, and `eldoc-mode` from
+- [x] Remove `show-paren-mode` and `line-number-mode` from `init.el`, and `eldoc-mode` from
   `hooks/emacs-lisp-mode-hook.el`: they are on by default.
 - [ ] Replace the `yes-or-no-p` alias with `use-short-answers` (28).
 - [ ] Remove the global `M-RET` binding from `hooks/prog-mode-hook.el`: `M-j` does the same.

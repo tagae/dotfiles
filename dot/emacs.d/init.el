@@ -86,7 +86,6 @@
 ;; --- Mode line
 
 ;; Show cursor coordinates.
-(line-number-mode 1)
 (column-number-mode 1)
 
 ;; Show buffer size.
@@ -111,9 +110,6 @@
 (setq ring-bell-function 'ignore)
 
 ;; --- Visual aids
-
-;; Show matching parentheses.
-(show-paren-mode 1)
 
 ;; No limit for matching parenthesis.
 (setq blink-matching-paren-distance nil)

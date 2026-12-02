@@ -13,9 +13,6 @@
 ;; Custom indentation for specific functions.
 (put 'advice-add 'lisp-indent-function 'defun)
 
-;; Display Lisp object at point in echo area.
-(eldoc-mode 1)
-
 ;; Turn on docstring checking.
 (checkdoc-minor-mode 1)
 
