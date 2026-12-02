@@ -176,8 +176,8 @@ Replace external Emacs packages with built-in features
   (`C-h o`), and remove it from `hooks/emacs-lisp-mode-hook.el` too. Lost: little.
 - [ ] `diminish`: use `mode-line-collapse-minor-modes` (31) and drop the `:diminish` keywords.
   Lost: custom short names, such as `ped`.
-- [ ] `yaml-mode`: use `yaml-ts-mode` (29). Lost: smarter indentation.
-- [ ] `dockerfile-mode`: use `dockerfile-ts-mode` (29), adding its grammar to
+- [x] `yaml-mode`: use `yaml-ts-mode` (29). Lost: smarter indentation.
+- [x] `dockerfile-mode`: use `dockerfile-ts-mode` (29), adding its grammar to
   `sg:treesit-builtin-grammars`. Lost: the commands that build images.
 - [ ] `auto-package-update`: run `M-x package-upgrade-all` (29). Lost: the schedule.
 - [ ] `undo-tree`: use `undo-redo` (28), on `C-M-_`. Lost: the tree view, and history kept across

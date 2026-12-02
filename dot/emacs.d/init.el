@@ -393,10 +393,11 @@
 
 (require 'sg/treesit)
 
-;; Edit Bash and TypeScript with tree-sitter. For other dialects of the shell (e.g. zsh),
-;; `bash-ts-mode' hands the buffer over to `sh-mode'.
+;; Edit Bash, TypeScript, YAML and Dockerfiles with tree-sitter. For other dialects of the shell
+;; (e.g. zsh), `bash-ts-mode' hands the buffer over to `sh-mode'.
 (when (boundp 'treesit-enabled-modes)
-  (setopt treesit-enabled-modes '(bash-ts-mode typescript-ts-mode)))
+  (setopt treesit-enabled-modes
+          '(bash-ts-mode typescript-ts-mode yaml-ts-mode dockerfile-ts-mode)))
 
 ;; --- Language server
 
@@ -433,13 +434,16 @@
     :ensure t
     :defer t)
 
-(use-package yaml-mode
-    :ensure t
-    :defer t)
+;; Emacs 31 edits YAML and Dockerfiles with tree-sitter (see above). Older versions, as in Debian,
+;; get the external modes instead.
+(unless (boundp 'treesit-enabled-modes)
+  (use-package yaml-mode
+      :ensure t
+      :defer t)
 
-(use-package dockerfile-mode
-    :ensure t
-    :defer t)
+  (use-package dockerfile-mode
+      :ensure t
+      :defer t))
 
 ;; --- Markup
 

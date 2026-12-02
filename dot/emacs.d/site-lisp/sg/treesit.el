@@ -27,7 +27,8 @@ ABI that the tree-sitter library shipped with Emacs may not support.")
     (yaml-ts-mode yaml)
     (toml-ts-mode toml)
     (html-ts-mode html)
-    (typescript-ts-mode typescript))
+    (typescript-ts-mode typescript)
+    (dockerfile-ts-mode dockerfile))
   "Grammars to install at the revision pinned by the built-in mode using them.
 Each element has the form (MODE LANGUAGE...).  Modes that this Emacs lacks are
 skipped.")
