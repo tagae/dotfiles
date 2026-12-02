@@ -79,13 +79,3 @@
 (global-set-key [(meta f6)] 'ispell-region)
 (global-set-key [(control f6)] 'ispell-buffer)
 
-(global-set-key (kbd "C-c j d") 'dired-jump) ; 'jump directory'
-(global-set-key (kbd "C-c j 4 d") 'dired-jump-other-window) ; 4 is convention for 'other window'
-
-;; Autoloads not provided before dired-x package is loaded.
-
-(autoload 'dired-jump "dired-x"
-  "Jump to Dired buffer corresponding to current buffer." t)
-
-(autoload 'dired-jump-other-window "dired-x"
-  "Like dired-jump but in other window." t)
