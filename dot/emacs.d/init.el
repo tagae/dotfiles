@@ -309,7 +309,7 @@
 ;; ===[ A C C E L E R A T O R S ]===
 
 ;; Make all "yes or no" prompts show "y or n" instead.
-(defalias 'yes-or-no-p 'y-or-n-p)
+(setq use-short-answers t)
 
 ;; Interactive do
 (ido-mode 1)
