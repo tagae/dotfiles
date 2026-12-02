@@ -11,6 +11,4 @@
 
 ;; --- Key bindings
 
-(global-set-key (kbd "M-RET") 'indent-new-comment-line)
-
 (local-set-key (kbd "M-C") 'compile)
