@@ -378,8 +378,7 @@
 
 (use-package magit
     :ensure t
-    :bind (("C-x g" . magit-status)
-           ("C-x G" . magit-status-with-prefix)))
+    :bind ("C-x G" . magit-status-with-prefix))
 
 ;; Edit commit messages with Magit's `git-commit', which comes with Magit. Until it is loaded,
 ;; `git commit' opens the message in `fundamental-mode'. It costs about 0.3 s at startup.
