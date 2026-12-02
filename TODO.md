@@ -147,7 +147,7 @@ Drop Emacs settings that repeat built-ins
 - [x] Remove `C-c j d`, `C-c j 4 d` and their autoloads from `keys.el`: use `C-x C-j` and
   `C-x 4 C-j` (28).
 - [x] Remove the `zap-up-to-char` autoload from `keys.el`: Emacs provides it.
-- [ ] Remove the `F6` bindings from `keys.el`: `M-$` checks a word or the region, and
+- [x] Remove the `F6` bindings from `keys.el`: `M-$` checks a word or the region, and
   `M-x ispell-buffer` the buffer. Terminal.app sends `M-<f6>` as `<f11>`, and does not send
   `C-<f6>`.
 - [ ] Remove the `C-x g` binding from `init.el`: Magit binds it by default. Keep `C-x G`.

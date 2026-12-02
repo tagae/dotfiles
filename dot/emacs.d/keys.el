@@ -72,7 +72,3 @@
 
 ;;; ---[ Package-specific customisations ]---
 
-(global-set-key [f6] 'ispell-word)
-(global-set-key [(meta f6)] 'ispell-region)
-(global-set-key [(control f6)] 'ispell-buffer)
-
