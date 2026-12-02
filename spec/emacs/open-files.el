@@ -46,7 +46,10 @@
             ;; Mode hooks may start servers and timers; give them a chance to complain.
             (accept-process-output nil 0.2)
             (spec:report (file-name-nondirectory file) major-mode)
-            (kill-buffer))
+            ;; Some modes, such as that of commit messages, ask not to be killed.
+            (let ((kill-buffer-query-functions nil))
+              (set-buffer-modified-p nil)
+              (kill-buffer)))
         (error (push (error-message-string err) spec:problems)
                (spec:report (file-name-nondirectory file) "could not open")))
       (when spec:problems

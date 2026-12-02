@@ -32,9 +32,11 @@ for entry in "$repo"/dot/emacs.d/*; do
     esac
 done
 
-# A fresh home lacks the package index, which the configuration only fetches when `use-package'
-# is missing, and the tree-sitter grammars, which `~/.settle' installs.
+# Emacs skips `early-init.el` with `--no-init-file`, so load it. A fresh home lacks the package
+# index, which the configuration only fetches when `use-package' is missing, and the tree-sitter
+# grammars, which `~/.settle' installs.
 env HOME="$home" emacs --batch --no-init-file \
+    --load "$home/.emacs.d/early-init.el" \
     --eval "(progn (require 'package)
                    (add-to-list 'package-archives '(\"melpa\" . \"https://melpa.org/packages/\") t)
                    (package-refresh-contents)
