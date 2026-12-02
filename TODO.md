@@ -172,7 +172,7 @@ Replace external Emacs packages with built-in features
   `darwin.el`. Lost: the ranking of commands by use.
 - [ ] `rg` and `wgrep`: use `project-find-regexp` (`C-x p g`) with `xref-search-program` set to
   `ripgrep` (28), and `e` to edit the results (31). Lost: the menus of `rg`.
-- [ ] `elisp-slime-nav`, which takes `M-.` and `M-,` from Xref: use Xref and `describe-symbol`
+- [x] `elisp-slime-nav`, which takes `M-.` and `M-,` from Xref: use Xref and `describe-symbol`
   (`C-h o`), and remove it from `hooks/emacs-lisp-mode-hook.el` too. Lost: little.
 - [ ] `diminish`: use `mode-line-collapse-minor-modes` (31) and drop the `:diminish` keywords.
   Lost: custom short names, such as `ped`.

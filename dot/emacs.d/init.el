@@ -478,10 +478,3 @@
     :ensure t
     :defer t
     :diminish "ped")
-
-;; --- Emacs Lisp
-
-(use-package elisp-slime-nav
-    :ensure t
-    :defer t
-    :diminish)
