@@ -22,6 +22,13 @@ Tool Use
 
 If you need to create temp files, use `$TMPDIR/claude/` as base.
 
+Documentation
+-------------
+
+Keep documentation of every kind (READMEs, contributor guides, design documents, manual pages) to
+the important information. Leave out the tiniest details, above all those that tooling enforces
+(formatters, linters, hooks, scripts, CI checks). Remove such noise where you find it.
+
 Markdown
 --------
 
