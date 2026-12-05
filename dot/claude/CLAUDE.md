@@ -15,7 +15,8 @@ I need to touch my YubiKey for commits to be signed, and for pushes to succeed.
 If a commit or push fails, present a dialog asking to retry.
 Avoid reporting on the failed attempts and retries. I know they happened.
 
-Do not add `Co-Authored-By` commit message trailers.
+Do not add any commit message trailer yourself.
+
 
 Tool Use
 --------
