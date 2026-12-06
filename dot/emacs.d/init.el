@@ -43,6 +43,14 @@
 
 (require 'use-package)
 
+;; TypeScript 7 reports errors only when asked, which Eglot does as of version 1.20. Replace an
+;; older built-in Eglot, as that of Debian, with the latest one. This comes before anything loads
+;; Eglot or the libraries on which it depends.
+(unless (package-installed-p 'eglot '(1 20))
+  (with-demoted-errors "Cannot upgrade Eglot: %S"
+    (package-refresh-contents)
+    (package-install (cadr (assq 'eglot package-archive-contents)))))
+
 ;; Hide minor modes from the mode line (see the `:diminish' keyword).
 (use-package diminish
     :ensure t)
@@ -276,6 +284,9 @@
 ;; Keep a list of recently opened files.
 (recentf-mode 1)
 
+;; Spare Emacs the long lines of minified files.
+(global-so-long-mode 1)
+
 ;; File-local variables that can be trusted.
 (setq safe-local-variable-values
       '((epa-armor . t)
@@ -392,34 +403,112 @@
 
 (require 'sg/treesit)
 
-;; Edit Bash, TypeScript, YAML and Dockerfiles with tree-sitter. For other dialects of the shell
+;; Edit Bash, web files, YAML and Dockerfiles with tree-sitter. For other dialects of the shell
 ;; (e.g. zsh), `bash-ts-mode' hands the buffer over to `sh-mode'.
 (when (boundp 'treesit-enabled-modes)
   (setopt treesit-enabled-modes
-          '(bash-ts-mode typescript-ts-mode yaml-ts-mode dockerfile-ts-mode)))
+          '(bash-ts-mode
+            typescript-ts-mode tsx-ts-mode js-ts-mode css-ts-mode json-ts-mode mhtml-ts-mode
+            yaml-ts-mode dockerfile-ts-mode)))
 
 ;; --- Language server
 
-;; Servers are started by the `*-mode-hook' files (see the `hooks' directory).
-;; Eglot already knows `bash-language-server' (diagnostics through ShellCheck,
-;; formatting through shfmt), so only `fish-lsp', `tcl-ls' and `rumdl' need
+;; Servers are started by the `*-mode-hook' files (see the `hooks' directory), and those of web
+;; files by `sg:web-setup'. Eglot already knows `bash-language-server' (diagnostics through
+;; ShellCheck, formatting through shfmt), so only `fish-lsp', `tcl-ls' and `rumdl' need
 ;; registering.
+
+;; Read the output of language servers in larger chunks.
+(setq read-process-output-max (* 1024 1024))
+
 (use-package eglot
     :custom
     (eglot-autoshutdown t)
     (eglot-events-buffer-config '(:size 0))
+    ;; Do not wait for servers to start, as some take seconds.
+    (eglot-sync-connect 0)
+    ;; Keep using the server in the files outside the project that Xref jumps to.
+    (eglot-extend-to-xref t)
     ;; Render documentation with the built-in Markdown viewer, where there is one.
-    (eglot-documentation-renderer (and (locate-library "markdown-ts-mode")
+    (eglot-documentation-renderer (and (fboundp 'markdown-ts-view-mode)
                                        'markdown-ts-view-mode))
     :config
     (add-to-list 'eglot-server-programs '(fish-mode . ("fish-lsp" "start")))
     (add-to-list 'eglot-server-programs '(tcl-mode . ("tcl-ls")))
     (add-to-list 'eglot-server-programs '(markdown-ts-mode . ("rumdl" "server")))
+    (sg:web-register-servers)
     :bind (:map eglot-mode-map
            ("C-c e a" . eglot-code-actions)
            ("C-c e d" . flymake-show-buffer-diagnostics)
+           ("C-c e D" . flymake-show-project-diagnostics)
            ("C-c e f" . eglot-format)
-           ("C-c e r" . eglot-rename)))
+           ("C-c e n" . flymake-goto-next-error)
+           ("C-c e o" . eglot-code-action-organize-imports)
+           ("C-c e p" . flymake-goto-prev-error)
+           ("C-c e r" . eglot-rename)
+           ("C-c e x" . sg:web-fix-all)))
+
+;; --- Web (TypeScript, JavaScript, React, CSS, HTML and JSON)
+
+;; See `sg/web' for how each project gets its tools.
+(require 'sg/web)
+(sg:web-use-tree-sitter)
+
+(dolist (hook '(js-base-mode-hook typescript-ts-base-mode-hook css-base-mode-hook
+                html-mode-hook json-ts-mode-hook js-json-mode-hook))
+  (add-hook hook #'sg:web-setup))
+
+;; Indent as web projects commonly do. Projects with an EditorConfig file override this.
+(setq js-indent-level 2
+      css-indent-offset 2)
+
+;; Pop up completion candidates.
+(use-package corfu
+    :if (>= emacs-major-version 29)
+    :ensure t
+    :defer t
+    :custom
+    (corfu-cycle t)
+    (corfu-auto-prefix 2)
+    ;; Let RET end the line, unless a candidate has been chosen.
+    (corfu-preselect 'prompt))
+
+;; Before Emacs 31, terminals lack the child frames in which Corfu pops up.
+(use-package corfu-terminal
+    :if (and (>= emacs-major-version 29) (not (featurep 'tty-child-frames)))
+    :ensure t
+    :after corfu
+    :config (corfu-terminal-mode 1))
+
+;; With YASnippet, Eglot accepts the snippets that language servers offer. The servers for CSS
+;; and HTML offer no completion without them.
+(use-package yasnippet
+    :ensure t
+    :defer t)
+
+;; Expand abbreviations of HTML, CSS and JSX.
+(use-package emmet-mode
+    :ensure t
+    :defer t
+    :config
+    (add-to-list 'emmet-css-major-modes 'css-ts-mode)
+    (add-to-list 'emmet-jsx-major-modes 'js-ts-mode)
+    (add-to-list 'emmet-jsx-major-modes 'tsx-ts-mode))
+
+;; Format on save, without moving point.
+(use-package apheleia
+    :ensure t
+    :defer t
+    :custom
+    ;; Leave indentation to the configuration of the project.
+    (apheleia-formatters-respect-indent-level nil))
+
+;; --- Compilation
+
+;; Show the colours of tools, and find the errors of web tools in their output.
+(add-hook 'compilation-filter-hook #'ansi-color-compilation-filter)
+(with-eval-after-load 'compile
+  (sg:web-add-compilation-regexps))
 
 ;; --- Shell
 

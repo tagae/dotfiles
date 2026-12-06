@@ -34,14 +34,25 @@ done
 
 # Emacs skips `early-init.el` with `--no-init-file`, so load it. A fresh home lacks the package
 # index, which the configuration only fetches when `use-package' is missing, and the tree-sitter
-# grammars, which `~/.settle' installs.
-env HOME="$home" emacs --batch --no-init-file \
-    --load "$home/.emacs.d/early-init.el" \
-    --eval "(progn (require 'package)
-                   (add-to-list 'package-archives '(\"melpa\" . \"https://melpa.org/packages/\") t)
-                   (package-refresh-contents)
-                   (package-activate-all))" \
+# grammars, which `~/.settle' installs before Emacs is used.
+emacs_in_home() {
+    env HOME="$home" emacs --batch --no-init-file \
+        --load "$home/.emacs.d/early-init.el" \
+        --eval "(progn (require 'package)
+                       (add-to-list 'package-archives '(\"melpa\" . \"https://melpa.org/packages/\") t)
+                       (package-refresh-contents)
+                       (package-activate-all)
+                       (add-to-list 'load-path (expand-file-name \"site-lisp\" user-emacs-directory)))" \
+        "$@"
+}
+
+emacs_in_home \
     --load "$repo/spec/emacs/open-files.el" \
+    --eval "(progn (require 'sg/treesit) (sg:treesit-install-missing-grammars))" \
     --load "$home/.emacs.d/init.el" \
-    --eval "(sg:treesit-install-missing-grammars)" \
     --eval "(spec:open-fixtures)"
+
+emacs_in_home \
+    --load "$home/.emacs.d/init.el" \
+    --load "$repo/spec/emacs/web.el" \
+    --funcall ert-run-tests-batch-and-exit
