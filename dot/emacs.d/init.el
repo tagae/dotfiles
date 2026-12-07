@@ -411,6 +411,12 @@
             typescript-ts-mode tsx-ts-mode js-ts-mode css-ts-mode json-ts-mode mhtml-ts-mode
             yaml-ts-mode dockerfile-ts-mode)))
 
+;; Associate Go files with their modes, which Emacs otherwise does only once their library is
+;; loaded.
+(when (fboundp 'go-ts-mode)
+  (add-to-list 'auto-mode-alist '("\\.go\\'" . go-ts-mode))
+  (add-to-list 'auto-mode-alist '("/go\\.mod\\'" . go-mod-ts-mode)))
+
 ;; --- Language server
 
 ;; Servers are started by the `*-mode-hook' files (see the `hooks' directory), and those of web

@@ -2,7 +2,8 @@
 
 #
 # Loads the Emacs configuration in batch mode and opens a file of each type, failing if any of
-# them raises an error or a warning. The CI runs this script, and so can you.
+# them raises an error or a warning, or opens in an unexpected mode. The CI runs this script, and
+# so can you.
 #
 # The configuration installs its packages from the network. To avoid doing so on each run, set
 # EMACS_TEST_HOME to a directory where they are kept between runs.
