@@ -47,7 +47,7 @@
        ("sample.js" . js-ts-mode)
        ("sample.json" . json-ts-mode)
        ("sample.jsx" . js-ts-mode)
-       ("sample.md" . ,(if (locate-library "markdown-ts-mode") 'markdown-ts-mode 'markdown-mode))
+       ("sample.md" . ,(if emacs-31 'markdown-ts-mode 'markdown-mode))
        ("sample.mjs" . js-ts-mode)
        ("sample.org" . org-mode)
        ("sample.scss" . scss-mode)

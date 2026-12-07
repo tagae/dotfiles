@@ -541,8 +541,9 @@
 
 ;; --- Markup
 
-;; `markdown-ts-mode' is built in as of Emacs 31.
-(when (locate-library "markdown-ts-mode")
+;; `markdown-ts-mode' is built in as of Emacs 31. Test the version, as the package of the same name
+;; for older versions lacks most of what is configured here.
+(when (>= emacs-major-version 31)
   (use-package markdown-ts-mode
       :ensure nil ; built in
       :mode "\\.\\(?:md\\|markdown\\)\\'"
@@ -558,7 +559,7 @@
       (keymap-set markdown-ts-in-table-mode-map "RET" #'markdown-ts-table-next-row)))
 
 ;; Older versions of Emacs, as in Debian, get the external mode instead.
-(unless (locate-library "markdown-ts-mode")
+(unless (>= emacs-major-version 31)
   (use-package markdown-mode
       :ensure t
       :defer t))
