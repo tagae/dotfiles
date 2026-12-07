@@ -227,10 +227,10 @@ server. Changes go in `dot/tmux.conf`, unless another file is named.
   `C-w` use `pbcopy`.
 - [ ] Set `escape-time` to 10 ms (`set -s escape-time 10`): before tmux 3.5, as in Debian
   bookworm, it is 500 ms, which delays `Esc` in Emacs.
-- [ ] Keep the forwarded SSH agent usable after reattaching on `pi4` and `pi5` (untested): shells
-  in tmux keep the socket of the connection they started under, so signing and pushing may fail.
-  Point `SSH_AUTH_SOCK` at a stable symlink that each login refreshes, in
-  `dot/config/fish/conf.d/40-ssh.fish`.
+- [x] Keep the forwarded SSH agent usable after reattaching on `pi4` and `pi5`: shells in tmux
+  keep the socket of the connection they started under, so signing and pushing may fail. Point
+  `SSH_AUTH_SOCK` at a stable symlink that each login refreshes, in
+  `dot/config/fish/conf.d/40-ssh.fish` and `dot/tmux.conf`.
 - [ ] Show the host name in the status bar over SSH: `pi4` and `pi5` start a tmux inside the local
   one, and both bars look alike. For example,
   `if-shell '[ -n "$SSH_CONNECTION" ]' 'set -g status-left " #h "'`.
