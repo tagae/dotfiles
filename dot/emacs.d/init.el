@@ -81,7 +81,12 @@
     ;; (e.g. black background, bright green and yellow highlights). Use the
     ;; theme's own colours instead.
     :custom (base16-theme-256-color-source 'colors)
-    :config (load-theme 'snazzy t))
+    :config
+    (load-theme 'snazzy t)
+    ;; Emacs runs `tty-setup-hook' only after loading this file. Until then, the theme's
+    ;; background would show up in a terminal.
+    (unless (display-graphic-p)
+      (set-face-background 'default "unspecified-bg" (selected-frame))))
 
 ;; Remove useless elements.
 (menu-bar-mode 0)
