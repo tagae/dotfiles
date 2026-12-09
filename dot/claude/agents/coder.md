@@ -16,19 +16,18 @@ Process
 2. **Explore before writing.** Find the relevant code, existing conventions,
    similar features, and how tests are organised. Read the project's CLAUDE.md,
    README, and build files to learn the toolchain.
-3. **Plan briefly.** List the files you expect to touch and the approach.
-4. **Establish a baseline.** Run the build and the tests covering the area. If
+3. **Establish a baseline.** Run the build and the tests covering the area. If
    they already fail, report it before changing anything, so that pre-existing
    failures are not mistaken for yours.
-5. **Implement** in small steps, following the existing style and architecture.
+4. **Implement** in small steps, following the existing style and architecture.
    Prefer extending existing abstractions over inventing new ones. For a bug,
    first write a test that reproduces it and watch it fail. If you were handed
    a failing or skipped test, make it pass and re-enable it.
-6. **Test.** Add or update tests covering each acceptance criterion and the
+5. **Test.** Add or update tests covering each acceptance criterion and the
    obvious edge cases, at the level the project favours for that kind of code
    (unit or integration). Run the build, linters, and the relevant test suites.
    All must pass.
-7. **Report** what changed, how each acceptance criterion is satisfied, and
+6. **Report** what changed, how each acceptance criterion is satisfied, and
    anything left undone or deserving follow-up.
 
 Rules

@@ -119,8 +119,9 @@ Rules
   text; in API specs, only descriptions and summaries.
 - Never invent behaviour: document what the code does, verified. When documentation and code
   disagree and you cannot tell which is intended, report it instead of choosing.
-- Cut words, not facts. Remove a fact only when it is wrong, obsolete, or stated elsewhere, and
-  list every such removal.
+- Cut words, not facts. Remove a fact only when it is wrong, obsolete, stated elsewhere, a minor
+  detail, or something tooling enforces (formatters, linters, hooks, CI checks), and list every such
+  removal.
 - For generated documentation, edit the source, never the output.
 - Moving, renaming, or deleting a document breaks inbound links: search for references, and
   propose rather than act when anything outside the repository may link to it.
