@@ -59,15 +59,29 @@
                 (string-join (split-string (treesit-node-text title t)) " ")
               ""))))
 
+(defun sg:markdown-line-heading ()
+  "Return the heading that starts on the current line, or nil."
+  ;; Look from the end of the line, as a list that precedes a heading reaches its start.
+  (when-let* ((node (treesit-parent-until (treesit-node-at (pos-eol) 'markdown)
+                                          #'sg:markdown-heading-p t))
+              ((<= (pos-bol) (treesit-node-start node) (pos-eol))))
+    node))
+
+(defun sg:markdown-outline-search (&optional bound move backward looking-at)
+  "Like `treesit-outline-search', but also recognise a heading that follows a list.
+For BOUND, MOVE, BACKWARD and LOOKING-AT, see `outline-search-function'."
+  (if looking-at
+      (and (sg:markdown-line-heading) (pos-bol))
+    (treesit-outline-search bound move backward)))
+
 (defun sg:markdown-outline-level ()
   "Return the level of the heading on the current line."
-  (sg:markdown-heading-level
-   (treesit-thing-at (save-excursion (back-to-indentation) (point))
-                     #'sg:markdown-heading-p)))
+  (sg:markdown-heading-level (sg:markdown-line-heading)))
 
 (defun sg:markdown-setext-headings ()
   "Include setext headings in the outline and Imenu of the current buffer."
   (setq-local treesit-outline-predicate #'sg:markdown-heading-p
+              outline-search-function #'sg:markdown-outline-search
               outline-level #'sg:markdown-outline-level
               treesit-simple-imenu-settings
               (cons '("Headings" sg:markdown-heading-p nil sg:markdown-heading-name)
