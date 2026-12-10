@@ -11,11 +11,14 @@ Adjust remote names according to this table:
 
 Upon a name mismatch, propose to rename the remote.
 
-I need to touch my YubiKey for commits to be signed, and for pushes to succeed.
-If a commit or push fails, present a dialog asking to retry.
-Avoid reporting on the failed attempts and retries. I know they happened.
+Do not add any commit message trailer.
 
-Do not add any commit message trailer yourself.
+I need to touch my YubiKey to sign commits, and to push to GitHub.
+If a commit or push fails, ask to retry with a dialog.
+Avoid reporting on failed attempts and retries. I know they happened.
+
+Create worktrees as siblings of the project, with the same name but adding a suffix that reveals
+the intent of the worktree.
 
 
 Tool Use
@@ -23,16 +26,19 @@ Tool Use
 
 If you need to create temp files, use `$TMPDIR/claude/` as base.
 
+
 Documentation
 -------------
 
 Keep documentation of every kind (READMEs, contributor guides, design documents, manual pages) to
-the important information. Leave out the tiniest details, above all those that tooling enforces
+the important information. Leave out the tiniest details, including those that tooling enforces
 (formatters, linters, hooks, scripts, CI checks). Remove such noise where you find it.
+
 
 Markdown
 --------
 
 Prefer ASCII art:
+
 * H1 and H2 titles must be underlined with `=` and `-` (avoid `#` and `##`).
 * Format tables so that column markers align across rows.
