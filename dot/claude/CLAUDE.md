@@ -20,6 +20,8 @@ Avoid reporting on failed attempts and retries. I know they happened.
 Create worktrees as siblings of the project, with the same name but adding a suffix that reveals
 the intent of the worktree.
 
+While the work stays on one topic, do not add commits for follow-up requests: amend the last commit
+and reword its message for the final state. A new topic gets a new commit.
 
 Tool Use
 --------
