@@ -4,3 +4,4 @@ ForwardAgent yes
 ControlMaster auto
 ControlPath ~/.ssh/cm-%r@%h:%p
 ControlPersist 10m
+RemoteForward /run/user/1000/gnupg/S.gpg-agent /Users/tagae/.gnupg/S.gpg-agent.extra
