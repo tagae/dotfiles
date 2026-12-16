@@ -280,6 +280,9 @@
 (setq auto-save-file-name-transforms `((".*" ,emacs-auto-save-dir t))
       auto-save-list-file-prefix (expand-file-name "auto-save-list/.saves-" emacs-state-dir))
 
+;; Edit Ansible Vault files in memory, and keep no copies of files that hold secrets.
+(require 'sg/secrets)
+
 ;; Move files to trash when deleting.
 (setq delete-by-moving-to-trash t)
 
