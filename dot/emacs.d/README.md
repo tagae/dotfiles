@@ -26,17 +26,6 @@ Web projects
 `sg/web` gives each TypeScript, JavaScript, React, CSS, HTML and JSON buffer the tools that its
 project declares:
 
-* The language servers, through Eglot. `rass` runs several at once: TypeScript, ESLint, Biome and
-  Tailwind CSS. TypeScript 7 or later serves LSP itself (`tsc --lsp`).
-* Formatting on save with Biome or Prettier, whichever the project configures.
-
-`~/.settle` installs the servers.
-
-A project brings code of its own: the programs in `node_modules`, and the ESLint, Prettier and
-Tailwind configuration, which is JavaScript. These only run in the projects listed in
-`trusted-content`. In the others, the servers without such code still work (TypeScript 7, CSS,
-HTML, JSON and Biome), and `C-c w t` trusts the project.
-
 | Key       | Does                               |
 |-----------|------------------------------------|
 | `C-c w t` | trust the project                  |
