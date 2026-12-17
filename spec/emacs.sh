@@ -47,9 +47,14 @@ emacs_in_home() {
         "$@"
 }
 
+# Install the packages and grammars in a run of their own, so that the warnings from compiling
+# third-party code do not fail the checks.
+emacs_in_home \
+    --eval "(progn (require 'sg/treesit) (sg:treesit-install-missing-grammars))" \
+    --load "$home/.emacs.d/init.el"
+
 emacs_in_home \
     --load "$repo/spec/emacs/open-files.el" \
-    --eval "(progn (require 'sg/treesit) (sg:treesit-install-missing-grammars))" \
     --load "$home/.emacs.d/init.el" \
     --eval "(spec:open-fixtures)"
 
